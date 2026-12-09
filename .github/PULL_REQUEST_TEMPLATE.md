@@ -1,5 +1,6 @@
 ## RK page proposal
 
+- Catalog file: `Sites/RK Network/sites.json`
 - RK address:
 - Page title:
 - What should readers learn from this page?

@@ -360,7 +360,7 @@
 
   async function start() {
     try {
-      const response = await fetch("./sites.json", { cache: "no-store" });
+      const response = await fetch("sites.json", { cache: "no-store" });
       if (!response.ok) {
         throw new Error("The page catalog returned HTTP " + response.status + ".");
       }

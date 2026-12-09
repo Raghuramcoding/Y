@@ -14,7 +14,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$catalogPath = Join-Path $PSScriptRoot "sites.json"
+$sitePath = Join-Path $PSScriptRoot "Sites\RK Network"
+$catalogPath = Join-Path $sitePath "sites.json"
 
 function Get-RkCatalog {
   if (-not (Test-Path -LiteralPath $catalogPath -PathType Leaf)) {
@@ -144,10 +145,10 @@ function Invoke-RkServer {
 
   $baseUrl = "http://localhost:$Port/"
   $files = @{
-    "index.html" = "text/html; charset=utf-8"
-    "app.js" = "text/javascript; charset=utf-8"
-    "styles.css" = "text/css; charset=utf-8"
-    "sites.json" = "application/json; charset=utf-8"
+    "index.html" = @{ Path = (Join-Path $sitePath "index.html"); ContentType = "text/html; charset=utf-8" }
+    "app.js" = @{ Path = (Join-Path $sitePath "app.js"); ContentType = "text/javascript; charset=utf-8" }
+    "styles.css" = @{ Path = (Join-Path $sitePath "styles.css"); ContentType = "text/css; charset=utf-8" }
+    "sites.json" = @{ Path = (Join-Path $sitePath "sites.json"); ContentType = "application/json; charset=utf-8" }
   }
   $listener = New-Object System.Net.HttpListener
   $listener.Prefixes.Add($baseUrl)
@@ -181,9 +182,9 @@ function Invoke-RkServer {
             $bytes = [Text.Encoding]::UTF8.GetBytes("RK local server: file not found.")
             $response.ContentType = "text/plain; charset=utf-8"
           } else {
-            $filePath = Join-Path $PSScriptRoot $requestPath
-            $bytes = [IO.File]::ReadAllBytes($filePath)
-            $response.ContentType = $files[$requestPath]
+            $file = $files[$requestPath]
+            $bytes = [IO.File]::ReadAllBytes($file.Path)
+            $response.ContentType = $file.ContentType
           }
         }
 
@@ -333,7 +334,7 @@ RK Network local tools
       .\rk.ps1 unregister            Remove the RK Network rk:// registration
       .\rk.ps1 open rk://home/       Open an RK address in the desktop app
 
-The crawler only visits pages in sites.json. The server listens on localhost.
+The crawler reads Sites\RK Network\sites.json. The server listens on localhost.
 "@
   }
   "crawl" {

@@ -52,7 +52,7 @@ After registering, opening an `rk://` link starts the RK desktop app at that add
 .\rk.ps1 search "page publishing"
 ```
 
-The CLI and browser both read `sites.json`. The crawler starts at `rk://home/`, follows RK links, and visits each discovered page once. Search ranks title matches above summary matches and page-text matches. The index is rebuilt from the local catalog each time a command runs.
+The CLI and browser both read `Sites\RK Network\sites.json`. The crawler starts at `rk://home/`, follows RK links, and visits each discovered page once. Search ranks title matches above summary matches and page-text matches. The index is rebuilt from the local catalog each time a command runs.
 
 If PowerShell prevents running local scripts, start it with a process-scoped policy override:
 
@@ -62,7 +62,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\rk.ps1 crawl
 
 ## Add a page
 
-Add a page to `sites.json`, using an `rk://` address as the key. Each page needs a title, category, summary, paragraphs, and links to other RK pages. Link from a page reachable from `rk://home/` for the crawler to discover it.
+The website's HTML and assets live in `Sites\RK Network\`. Add a page to `Sites\RK Network\sites.json`, using an `rk://` address as the key. Each page needs a title, category, summary, paragraphs, and links to other RK pages. Link from a page reachable from `rk://home/` for the crawler to discover it.
 
 ## Scope and next steps
 

@@ -1,6 +1,6 @@
 # Contributing RK pages
 
-RK pages are reviewed before they are published. To propose one, open a pull request that adds an entry to `sites.json`.
+RK pages are reviewed before they are published. To propose one, open a pull request that adds an entry to `Sites/RK Network/sites.json`.
 
 Each entry must use a unique `rk://` address and include a title, category, summary, paragraphs, and links. Link targets must already exist in the catalog or be added in the same pull request. The Pages workflow validates the catalog before deployment.
 

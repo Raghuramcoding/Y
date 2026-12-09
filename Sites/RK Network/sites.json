@@ -75,7 +75,7 @@
     "summary": "Pages in the preview are simple documents with a title, text, summary, and RK links.",
     "paragraphs": [
       "A page needs a stable address, a useful title, and readable content. Links connect it to other pages and help both readers and crawlers move around the network.",
-      "In this starter, sample pages live in sites.json as data shared by the browser and CLI. The browser renders them and the crawler indexes their text. A future publishing workflow can replace this bundled catalog."
+      "The shared sites.json catalog lives beside the browser files in Sites/RK Network. The browser renders these pages and the crawler indexes their text."
     ],
     "links": [
       { "label": "How RK addresses work", "url": "rk://docs/protocol" },

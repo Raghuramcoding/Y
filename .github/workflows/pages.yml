@@ -24,7 +24,7 @@ jobs:
           import json
           import re
 
-          with open("sites.json", encoding="utf-8") as catalog_file:
+          with open("Sites/RK Network/sites.json", encoding="utf-8") as catalog_file:
               pages = json.load(catalog_file)
 
           if not isinstance(pages, dict) or "rk://home/" not in pages:
@@ -74,13 +74,13 @@ jobs:
       - name: Build static RK site
         run: |
           mkdir -p _site
-          cp index.html app.js styles.css sites.json robots.txt _site/
+          cp "Sites/RK Network/index.html" "Sites/RK Network/app.js" "Sites/RK Network/styles.css" "Sites/RK Network/sites.json" robots.txt _site/
           python - <<'PY'
           import json
           from urllib.parse import quote
 
           base_url = "https://raghuramcoding.github.io/Y/"
-          with open("sites.json", encoding="utf-8") as catalog_file:
+          with open("Sites/RK Network/sites.json", encoding="utf-8") as catalog_file:
               pages = json.load(catalog_file)
 
           with open("_site/sitemap.xml", "w", encoding="utf-8") as sitemap:
