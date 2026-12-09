@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <meta name="description" content="An experimental RK browser with its own markup parser and canvas renderer.">
+  <title>RK Engine</title>
+  <link rel="stylesheet" href="engine.css">
+  <script src="engine.js?v=3" defer></script>
+</head>
+<body>
+  <header class="engine-header">
+    <a class="brand" href="index.html" aria-label="Return to RK Network">
+      <span class="brand-mark">RK</span>
+      <span>ENGINE<span class="brand-subtitle">A rendering engine in progress</span></span>
+    </a>
+    <span class="engine-label">CUSTOM RENDERER / MILESTONE 01</span>
+  </header>
+
+  <main>
+    <form id="engine-address-form" class="address-bar">
+      <button id="engine-back" type="button" aria-label="Go back" title="Go back" disabled>←</button>
+      <button id="engine-forward" type="button" aria-label="Go forward" title="Go forward" disabled>→</button>
+      <input id="engine-address" aria-label="RK address" autocomplete="off" spellcheck="false" value="rk://home/">
+      <button class="go-button" type="submit">GO</button>
+    </form>
+
+    <section class="page-frame" aria-label="Rendered page">
+      <canvas id="page-canvas" aria-label="Page rendered by the RK engine">
+        Your browser does not support canvas.
+      </canvas>
+    </section>
+
+    <footer>
+      <span id="engine-status" role="status">Starting custom renderer...</span>
+      <span>HTML subset · RK catalog · scripts disabled</span>
+    </footer>
+
+    <aside class="engine-note">
+      <strong>First milestone:</strong> this prototype parses a small HTML subset into its own document tree and computes text layout before painting through Canvas. The controls and canvas still run inside a regular browser. CSS stylesheets, JavaScript execution, images, forms, and arbitrary web fetching are not implemented yet.
+    </aside>
+  </main>
+</body>
+</html>

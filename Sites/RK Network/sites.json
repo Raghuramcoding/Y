@@ -11,6 +11,7 @@
       { "label": "How RK addresses work", "url": "rk://docs/protocol" },
       { "label": "Meet the crawler", "url": "rk://tools/crawler" },
       { "label": "Search and discovery", "url": "rk://tools/search" },
+      { "label": "Try the custom RK engine", "url": "rk://lab/engine" },
       { "label": "Make a page", "url": "rk://guides/pages" },
       { "label": "The Quiet Orbit", "url": "rk://observatory/quiet-orbit" }
     ]
@@ -97,5 +98,19 @@
       { "label": "Read the RK protocol", "url": "rk://docs/protocol" }
     ],
     "file": "quiet-orbit.html"
+  },
+  "rk://lab/engine": {
+    "title": "The RK rendering engine",
+    "category": "ENGINE LAB",
+    "summary": "An early browser-engine prototype with its own RK address bar, document parser, basic layout, and canvas renderer.",
+    "paragraphs": [
+      "The engine turns RK catalog pages into markup, parses that markup into its own document tree, and computes text layout before painting through Canvas. Its controls and canvas still run inside a regular browser rather than a standalone native window.",
+      "This first milestone supports a small HTML subset and RK catalog navigation. CSS stylesheets, JavaScript execution, images, forms, and arbitrary web fetching are not implemented yet."
+    ],
+    "links": [
+      { "label": "Return to RK home", "url": "rk://home/" },
+      { "label": "Read about RK addresses", "url": "rk://docs/protocol" }
+    ],
+    "file": "engine.html"
   }
 }

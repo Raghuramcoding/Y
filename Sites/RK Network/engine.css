@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+  --background: #101916;
+  --surface: #17211d;
+  --text: #edf4ee;
+  --muted: #9aaba0;
+  --line: #2b3a32;
+  --green: #b6f27b;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(80, 119, 72, 0.13), transparent 34rem),
+    var(--background);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.engine-header,
+main {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.engine-header {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(182, 242, 123, 0.55);
+  border-radius: 12px;
+  color: var(--green);
+  font-size: 14px;
+  letter-spacing: -0.04em;
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 450;
+  letter-spacing: 0.025em;
+}
+
+.engine-label,
+footer,
+.engine-note {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.engine-label {
+  color: var(--muted);
+}
+
+.address-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(23, 33, 29, 0.92);
+}
+
+.address-bar button {
+  min-width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--text);
+  background: #22312a;
+  cursor: pointer;
+}
+
+.address-bar button:disabled {
+  color: #64736a;
+  background: transparent;
+  cursor: default;
+}
+
+.address-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  color: var(--text);
+  background: #101916;
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+
+.address-bar input:focus {
+  border-color: var(--green);
+}
+
+.address-bar .go-button {
+  min-width: 58px;
+  color: #14200f;
+  background: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.page-frame {
+  min-height: 440px;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+}
+
+#page-canvas {
+  display: block;
+  width: 100%;
+  min-height: 440px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 2px;
+  color: var(--muted);
+}
+
+.engine-note {
+  margin: 4px 0 28px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  background: rgba(23, 33, 29, 0.7);
+  line-height: 1.7;
+  letter-spacing: 0.015em;
+}
+
+.engine-note strong {
+  color: var(--green);
+}
+
+@media (max-width: 600px) {
+  .engine-header,
+  main {
+    width: calc(100% - 24px);
+  }
+
+  .engine-label {
+    max-width: 125px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

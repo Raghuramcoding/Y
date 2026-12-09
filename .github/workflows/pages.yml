@@ -82,7 +82,7 @@ jobs:
         run: |
           mkdir -p _site
           cp "Sites/RK Network/"*.html _site/
-          cp "Sites/RK Network/app.js" "Sites/RK Network/styles.css" "Sites/RK Network/sites.json" robots.txt _site/
+          cp "Sites/RK Network/app.js" "Sites/RK Network/styles.css" "Sites/RK Network/engine.js" "Sites/RK Network/engine.css" "Sites/RK Network/sites.json" robots.txt _site/
           python - <<'PY'
           import json
           from urllib.parse import quote

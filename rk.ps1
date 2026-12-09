@@ -172,6 +172,8 @@ function Invoke-RkServer {
     "app.js" = @{ Path = (Join-Path $sitePath "app.js"); ContentType = "text/javascript; charset=utf-8" }
     "styles.css" = @{ Path = (Join-Path $sitePath "styles.css"); ContentType = "text/css; charset=utf-8" }
     "sites.json" = @{ Path = (Join-Path $sitePath "sites.json"); ContentType = "application/json; charset=utf-8" }
+    "engine.js" = @{ Path = (Join-Path $sitePath "engine.js"); ContentType = "text/javascript; charset=utf-8" }
+    "engine.css" = @{ Path = (Join-Path $sitePath "engine.css"); ContentType = "text/css; charset=utf-8" }
   }
   Get-ChildItem -LiteralPath $sitePath -Filter "*.html" -File | ForEach-Object {
     $files[$_.Name] = @{ Path = $_.FullName; ContentType = "text/html; charset=utf-8" }

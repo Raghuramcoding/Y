@@ -46,6 +46,12 @@ To let Windows dispatch raw `rk://` and `www://` links to RK Network, registrati
 
 After registering, opening an `rk://` link starts the RK desktop app at that address; `www://` opens the matching HTTPS page in your default browser. Registration refuses to overwrite handlers it does not own. Remove RK Network's handlers with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
 
+## Try the custom RK rendering engine
+
+Open `rk://lab/engine` from the RK Network browser. This experimental first milestone uses its own small HTML parser, text layout, RK address bar, and navigation history, then paints through Canvas. Its controls and drawing surface still run inside a regular browser; it does not yet include a standalone window or its own low-level graphics stack.
+
+It is not yet a general-purpose or modern-web-compatible browser. CSS stylesheets, JavaScript execution, images, forms, and arbitrary web fetching are not implemented; scripts in page markup are ignored.
+
 ## Connect your browser's address bar to RK
 
 Use the extension in [Extensions/RK Protocol](Extensions/RK%20Protocol/README.md) to find and open RK sites from Chrome, Chromium-based browsers, or Firefox. Type `rk` and press **Space** in the address bar, then enter an RK address, search term, or `www://` address.
