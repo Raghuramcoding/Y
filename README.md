@@ -36,17 +36,19 @@ Run:
 
 This opens RK in a standalone app window using Microsoft Edge or Google Chrome, starts a local-only server on an available port, and stops the server when the app window closes. The app uses a temporary browser profile for this run. This desktop shell still uses the installed browser engine; it does not register `rk://` with Windows automatically.
 
-To let Windows open RK addresses in this app, registration is available as an explicit, per-user opt-in:
+In the RK address bar, `rk://` addresses open in RK, while `www://`, `http://`, and `https://` addresses open in a regular browser tab. `www://example.com` is a convenience alias for `https://example.com`, not a new internet protocol.
+
+To let Windows dispatch raw `rk://` and `www://` links to RK Network, registration is available as an explicit, per-user opt-in:
 
 ```powershell
 .\rk.ps1 register
 ```
 
-After registering, opening an `rk://` link starts the RK desktop app at that address. The command refuses to overwrite a registration it does not own. Remove RK Network's handler with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
+After registering, opening an `rk://` link starts the RK desktop app at that address; `www://` opens the matching HTTPS page in your default browser. Registration refuses to overwrite handlers it does not own. Remove RK Network's handlers with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
 
 ## Connect your browser's address bar to RK
 
-Use the extension in [Extensions/RK Protocol](Extensions/RK%20Protocol/README.md) to find and open RK sites from Chrome, Chromium-based browsers, or Firefox. Type `rk` and press **Space** in the address bar, then enter an RK address or search term.
+Use the extension in [Extensions/RK Protocol](Extensions/RK%20Protocol/README.md) to find and open RK sites from Chrome, Chromium-based browsers, or Firefox. Type `rk` and press **Space** in the address bar, then enter an RK address, search term, or `www://` address.
 
 ## Use the command-line crawler and search
 

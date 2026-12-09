@@ -56,6 +56,29 @@ function ConvertTo-RkAddress {
   return "rk://$hostName$path"
 }
 
+function ConvertTo-WebAddress {
+  param([Parameter(Mandatory = $true)][string]$Value)
+
+  $address = $Value.Trim()
+  if ($address -match "^www://") {
+    $address = "https://$($address.Substring(6))"
+  } elseif ($address -match "^www\.") {
+    $address = "https://$address"
+  }
+
+  if ($address -notmatch "^https?://") {
+    throw "Invalid web address '$Value'. Use www://, www., http://, or https://."
+  }
+
+  $parsedAddress = $null
+  if (-not [Uri]::TryCreate($address, [UriKind]::Absolute, [ref]$parsedAddress) -or
+      $parsedAddress.Scheme -notin @("http", "https") -or
+      -not $parsedAddress.Host -or $parsedAddress.UserInfo) {
+    throw "Invalid web address '$Value'. Use a public http:// or https:// address without credentials."
+  }
+  return $parsedAddress.AbsoluteUri
+}
+
 function Get-RkPage {
   param(
     [Parameter(Mandatory = $true)]$Catalog,
@@ -287,41 +310,67 @@ function Invoke-RkServer {
       }
     }
 
-    function Register-RkProtocol {
-      $protocolKey = "HKCU:\Software\Classes\rk"
-      $machineKey = "HKLM:\Software\Classes\rk"
+    function Assert-RkProtocolRegistrationAvailable {
+      param([Parameter(Mandatory = $true)][string]$Scheme)
+
+      $protocolKey = "HKCU:\Software\Classes\$Scheme"
+      $machineKey = "HKLM:\Software\Classes\$Scheme"
       $existing = Get-ItemProperty -LiteralPath $protocolKey -ErrorAction SilentlyContinue
       if ($existing) {
         $owner = $existing.PSObject.Properties["RKNetworkHandler"]
         if (-not $owner -or $owner.Value -ne "RK Network") {
-          throw "The rk:// scheme is already registered by another application. No changes were made."
+          throw "The ${Scheme}:// scheme is already registered by another application. No changes were made."
         }
       } elseif (Test-Path -LiteralPath $machineKey) {
-        throw "The rk:// scheme is already registered for this computer. No changes were made."
+        throw "The ${Scheme}:// scheme is already registered for this computer. No changes were made."
       }
+    }
 
-      $powershellPath = Join-Path $PSHOME "powershell.exe"
-      $handlerCommand = '"{0}" -NoProfile -ExecutionPolicy Bypass -File "{1}" open "%1"' -f $powershellPath, $PSCommandPath
+    function Set-RkProtocolRegistration {
+      param(
+        [Parameter(Mandatory = $true)][string]$Scheme,
+        [Parameter(Mandatory = $true)][string]$Description,
+        [Parameter(Mandatory = $true)][string]$HandlerCommand
+      )
+
+      $protocolKey = "HKCU:\Software\Classes\$Scheme"
       New-Item -Path $protocolKey -Force | Out-Null
-      Set-Item -LiteralPath $protocolKey -Value "URL:RK Network"
+      Set-Item -LiteralPath $protocolKey -Value $Description
       New-ItemProperty -LiteralPath $protocolKey -Name "URL Protocol" -Value "" -PropertyType String -Force | Out-Null
       New-ItemProperty -LiteralPath $protocolKey -Name "RKNetworkHandler" -Value "RK Network" -PropertyType String -Force | Out-Null
       $commandKey = Join-Path $protocolKey "shell\open\command"
       New-Item -Path $commandKey -Force | Out-Null
-      Set-Item -LiteralPath $commandKey -Value $handlerCommand
-      Write-Output "Registered rk:// for this Windows user. Use .\rk.ps1 unregister to remove it."
+      Set-Item -LiteralPath $commandKey -Value $HandlerCommand
+    }
+
+    function Register-RkProtocol {
+      foreach ($scheme in @("rk", "www")) {
+        Assert-RkProtocolRegistrationAvailable -Scheme $scheme
+      }
+
+      $powershellPath = Join-Path $PSHOME "powershell.exe"
+      $handlerCommand = '"{0}" -NoProfile -ExecutionPolicy Bypass -File "{1}" open "%1"' -f $powershellPath, $PSCommandPath
+      Set-RkProtocolRegistration -Scheme "rk" -Description "URL:RK Network" -HandlerCommand $handlerCommand
+      Set-RkProtocolRegistration -Scheme "www" -Description "URL:RK Network Web Address" -HandlerCommand $handlerCommand
+      Write-Output "Registered rk:// and www:// for this Windows user. Use .\rk.ps1 unregister to remove them."
     }
 
     function Unregister-RkProtocol {
-      $protocolKey = "HKCU:\Software\Classes\rk"
-      $existing = Get-ItemProperty -LiteralPath $protocolKey -ErrorAction SilentlyContinue
-      $owner = if ($existing) { $existing.PSObject.Properties["RKNetworkHandler"] } else { $null }
-      if (-not $owner -or $owner.Value -ne "RK Network") {
-        throw "RK Network does not own the rk:// registration; nothing was removed."
+      $removedSchemes = @()
+      foreach ($scheme in @("rk", "www")) {
+        $protocolKey = "HKCU:\Software\Classes\$scheme"
+        $existing = Get-ItemProperty -LiteralPath $protocolKey -ErrorAction SilentlyContinue
+        $owner = if ($existing) { $existing.PSObject.Properties["RKNetworkHandler"] } else { $null }
+        if ($owner -and $owner.Value -eq "RK Network") {
+          Remove-Item -LiteralPath $protocolKey -Recurse -Force
+          $removedSchemes += $scheme
+        }
       }
 
-      Remove-Item -LiteralPath $protocolKey -Recurse -Force
-      Write-Output "Removed the RK Network rk:// registration for this Windows user."
+      if ($removedSchemes.Count -eq 0) {
+        throw "RK Network does not own any URL scheme registrations; nothing was removed."
+      }
+      Write-Output ("Removed the RK Network handler for: " + (($removedSchemes | ForEach-Object { "{0}://" -f $_ }) -join ", ") + ".")
     }
 
 switch ($Action) {
@@ -333,9 +382,10 @@ RK Network local tools
       .\rk.ps1 search WORDS          Search the crawled local pages
       .\rk.ps1 serve                 Serve the browser app at http://localhost:8765/
       .\rk.ps1 desktop               Open the standalone RK desktop app
-      .\rk.ps1 register              Register rk:// for this Windows user
-      .\rk.ps1 unregister            Remove the RK Network rk:// registration
+      .\rk.ps1 register              Register rk:// and www:// for this Windows user
+      .\rk.ps1 unregister            Remove RK Network's URL registrations
       .\rk.ps1 open rk://home/       Open an RK address in the desktop app
+      .\rk.ps1 open www://example.com  Open a web address in your default browser
 
 The crawler reads Sites\RK Network\sites.json. The server listens on localhost.
 "@
@@ -388,10 +438,18 @@ The crawler reads Sites\RK Network\sites.json. The server listens on localhost.
   }
   "open" {
     if (-not $Arguments -or $Arguments.Count -ne 1) {
-      throw "Provide one RK address, for example: .\rk.ps1 open rk://home/"
+      throw "Provide one RK or web address, for example: .\rk.ps1 open rk://home/ or .\rk.ps1 open www://example.com"
     }
-    $address = ConvertTo-RkAddress -Value $Arguments[0]
-    Invoke-RkDesktop -Address $address
+
+    $destination = $Arguments[0]
+    if ($destination -match "^(www://|www\.|https?://)") {
+      $webAddress = ConvertTo-WebAddress -Value $destination
+      Start-Process -FilePath $webAddress
+      Write-Output "Opened $webAddress in the default browser."
+    } else {
+      $address = ConvertTo-RkAddress -Value $destination
+      Invoke-RkDesktop -Address $address
+    }
   }
   "register" {
     Register-RkProtocol

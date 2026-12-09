@@ -58,6 +58,28 @@
     return "rk://" + host + path;
   }
 
+  function normalizeWebAddress(value) {
+    let address = value.trim();
+    if (/^www:\/\//i.test(address)) {
+      address = "https://" + address.slice(6);
+    } else if (/^www\./i.test(address)) {
+      address = "https://" + address;
+    }
+
+    let parsed;
+    try {
+      parsed = new URL(address);
+    } catch (error) {
+      return null;
+    }
+
+    if (!/^https?:$/.test(parsed.protocol.toLowerCase()) || !parsed.hostname ||
+        parsed.username || parsed.password) {
+      return null;
+    }
+    return parsed.href;
+  }
+
   function updateNavigationButtons() {
     backButton.disabled = historyPosition <= 0;
     forwardButton.disabled = historyPosition >= historyStack.length - 1;
@@ -221,6 +243,26 @@
   }
 
   function navigate(value, addHistory) {
+    const rawAddress = value.trim();
+    if (/^(?:www:\/\/|www\.|https?:\/\/)/i.test(rawAddress)) {
+      const webAddress = normalizeWebAddress(rawAddress);
+      if (!webAddress) {
+        setStatus("Enter a valid www://, http://, or https:// address.");
+        addressInput.setAttribute("aria-invalid", "true");
+        return;
+      }
+
+      addressInput.removeAttribute("aria-invalid");
+      const webWindow = window.open(webAddress, "_blank");
+      if (webWindow) {
+        webWindow.opener = null;
+        setStatus("Opened " + webAddress + " in a new tab");
+      } else {
+        setStatus("The browser blocked the new tab. Allow pop-ups to open this website.");
+      }
+      return;
+    }
+
     if (!pages) {
       setStatus("Loading the RK page catalog…");
       return;

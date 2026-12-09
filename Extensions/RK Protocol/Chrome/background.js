@@ -49,6 +49,32 @@
       : null;
   }
 
+  function normalizeWebAddress(value) {
+    let address = value.trim();
+    if (/^www:\/\//i.test(address)) {
+      address = "https://" + address.slice(6);
+    } else if (/^www\./i.test(address)) {
+      address = "https://" + address;
+    }
+
+    let parsed;
+    try {
+      parsed = new URL(address);
+    } catch (error) {
+      return null;
+    }
+
+    if (!/^https?:$/.test(parsed.protocol.toLowerCase()) || !parsed.hostname ||
+        parsed.username || parsed.password) {
+      return null;
+    }
+    return parsed.href;
+  }
+
+  function isWebInput(value) {
+    return /^(?:www:\/\/|www\.|https?:\/\/)/i.test(value);
+  }
+
   function isAddressInput(value) {
     return /^rk:\/\//i.test(value) ||
       (!/\s/.test(value) && value.indexOf("/") !== -1);
@@ -140,6 +166,17 @@
       return;
     }
 
+    if (isWebInput(query)) {
+      const webAddress = normalizeWebAddress(query);
+      suggest([{
+        content: webAddress || query,
+        description: webAddress
+          ? "Open website <match>" + escapeHtml(webAddress) + "</match>"
+          : "Enter a valid www://, http://, or https:// address"
+      }]);
+      return;
+    }
+
     if (isAddressInput(query)) {
       const address = normalizeAddress(query);
       if (address) {
@@ -173,6 +210,13 @@
 
   api.omnibox.onInputEntered.addListener(function (text, disposition) {
     const query = text.trim();
+    if (isWebInput(query)) {
+      const webAddress = normalizeWebAddress(query);
+      if (webAddress) {
+        openInBrowser(webAddress, disposition);
+      }
+      return;
+    }
     if (isAddressInput(query)) {
       const address = normalizeAddress(query);
       openInBrowser(gatewayUrl("rk", address || query), disposition);
