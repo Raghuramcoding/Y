@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Suggest a new RK site for review. It will not be published automatically. Please do not include private information, scripts, or content you do not have permission to share.
+        Suggest a new RK directory entry for review. It will not be published automatically. A public website can stay hosted on your own server; RK will list its address and open it directly. Please do not include private information or link to content you do not have permission to share.
   - type: input
     id: address
     attributes:
@@ -21,11 +21,17 @@ body:
       placeholder: My new RK site
     validations:
       required: true
+  - type: input
+    id: site_url
+    attributes:
+      label: Public website URL (optional)
+      description: If this site is already hosted publicly, paste its http:// or https:// address. The RK directory will link to it; you do not need to upload its files here.
+      placeholder: https://example.org/my-site
   - type: textarea
     id: summary
     attributes:
       label: What is this site about?
-      description: Write a short description to help people find it in the directory.
+      description: Write a short description to help people find it in the directory. This metadata is indexed; remote page contents are not copied.
       placeholder: This site is about...
     validations:
       required: true
@@ -47,5 +53,5 @@ body:
     attributes:
       label: Permission and safety
       options:
-        - label: I have permission to share this content, and it contains no private information or executable scripts.
+        - label: I own or have permission to link to this site, and I have reviewed it for private or misleading content.
           required: true

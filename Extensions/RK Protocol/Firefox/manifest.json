@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "RK Protocol Navigator",
   "version": "1.0.0",
-  "description": "Find RK sites and open rk:// addresses from the address bar.",
+  "description": "Find RK sites, open rk:// pages, and use y:// as a web address alias.",
   "browser_specific_settings": {
     "gecko": {
       "id": "rk-protocol-navigator@raghuramcoding.github.io"

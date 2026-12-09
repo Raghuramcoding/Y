@@ -9,7 +9,7 @@
   let latestSuggestion = 0;
 
   api.omnibox.setDefaultSuggestion({
-    description: "Open an rk:// address or search RK websites"
+    description: "Open an rk:// or y:// address, or search RK websites"
   });
 
   function escapeHtml(value) {
@@ -51,7 +51,9 @@
 
   function normalizeWebAddress(value) {
     let address = value.trim();
-    if (/^www:\/\//i.test(address)) {
+    if (/^y:\/\//i.test(address)) {
+      address = "https://" + address.slice(4);
+    } else if (/^www:\/\//i.test(address)) {
       address = "https://" + address.slice(6);
     } else if (/^www\./i.test(address)) {
       address = "https://" + address;
@@ -72,7 +74,7 @@
   }
 
   function isWebInput(value) {
-    return /^(?:www:\/\/|www\.|https?:\/\/)/i.test(value);
+    return /^(?:y:\/\/|www:\/\/|www\.|https?:\/\/)/i.test(value);
   }
 
   function isAddressInput(value) {
@@ -172,7 +174,7 @@
         content: webAddress || query,
         description: webAddress
           ? "Open website <match>" + escapeHtml(webAddress) + "</match>"
-          : "Enter a valid www://, http://, or https:// address"
+          : "Enter a valid y://, www://, http://, or https:// address"
       }]);
       return;
     }

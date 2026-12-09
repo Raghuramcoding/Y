@@ -6,10 +6,10 @@ The extension connects the browser address bar to the public RK Network. It can 
 
 1. Focus the browser address bar.
 2. Type `rk`, then press **Space** (or **Tab**) to enter RK mode.
-3. Type a site name, topic, or address, such as `quiet orbit`, `rk://observatory/quiet-orbit`, or `www://example.com`.
+3. Type a site name, topic, or address, such as `quiet orbit`, `rk://observatory/quiet-orbit`, or `y://example.com`.
 4. Choose a suggested site, or press **Enter** to search the RK Network.
 
-The extension reads the public RK catalog to make suggestions. `www://` is treated as an HTTPS address (`https://`); ordinary `http://` and `https://` addresses also open in the browser. The extension does not crawl the wider WWW.
+The extension reads the public RK catalog to make suggestions. `y://example.com` opens `https://example.com`; `y://` is an address alias, and the website connection still uses HTTPS. `www://` works as a legacy HTTPS alias; ordinary `http://` and `https://` addresses are also accepted. The extension does not crawl the wider WWW.
 
 ## Install in Chrome or another Chromium browser
 
@@ -29,4 +29,4 @@ Firefox temporary add-ons are removed when the browser closes. Permanent distrib
 
 ## Browser address-bar limitation
 
-Browsers reserve handling of raw `rk://` URLs, so the extension uses the `rk` address-bar keyword: type `rk`, press **Space**, then enter the RK address. On Windows, the optional `.\rk.ps1 register` command also registers raw `rk://` and `www://` links with the operating system.
+Browsers reserve handling of custom schemes, so the extension uses the `rk` address-bar keyword: type `rk`, press **Space**, then enter the RK or `y://` address. On Windows, the optional `.\rk.ps1 register` command also registers raw `rk://`, `www://`, and `y://` links with the operating system.

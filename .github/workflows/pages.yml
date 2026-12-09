@@ -22,8 +22,10 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import ipaddress
           import os
           import re
+          from urllib.parse import urlsplit
 
           with open("Sites/RK Network/sites.json", encoding="utf-8") as catalog_file:
               pages = json.load(catalog_file)
@@ -58,6 +60,35 @@ jobs:
                       raise SystemExit(f"Page {address} has an invalid standalone HTML filename.")
                   if not os.path.isfile(os.path.join("Sites/RK Network", standalone_file)):
                       raise SystemExit(f"Standalone HTML file not found for {address}: {standalone_file}")
+
+              site_url = page.get("siteUrl")
+              if site_url is not None:
+                  if standalone_file is not None:
+                      raise SystemExit(f"Page {address} cannot have both a local file and a remote site URL.")
+                  if (
+                      not isinstance(site_url, str)
+                      or not site_url
+                      or site_url != site_url.strip()
+                      or any(ord(character) <= 0x20 for character in site_url)
+                  ):
+                      raise SystemExit(f"Page {address} has an invalid remote site URL.")
+                  try:
+                      remote = urlsplit(site_url)
+                      hostname = remote.hostname
+                      remote.port
+                  except ValueError:
+                      raise SystemExit(f"Page {address} has a malformed remote site URL.")
+                  if remote.scheme not in ("http", "https") or not hostname or remote.username or remote.password:
+                      raise SystemExit(f"Page {address} remote site URL must be public HTTP(S), without credentials.")
+                  host = hostname.lower().rstrip(".")
+                  if host == "localhost" or host.endswith((".localhost", ".local")):
+                      raise SystemExit(f"Page {address} cannot point to a local hostname.")
+                  try:
+                      ip = ipaddress.ip_address(host)
+                  except ValueError:
+                      ip = None
+                  if ip is not None and not ip.is_global:
+                      raise SystemExit(f"Page {address} cannot point to a private or reserved IP address.")
 
           print(f"Validated {len(pages)} RK pages.")
           PY
@@ -95,6 +126,8 @@ jobs:
               sitemap.write('<?xml version="1.0" encoding="UTF-8"?>\n')
               sitemap.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
               for address in pages:
+                  if pages[address].get("siteUrl"):
+                      continue
                   url = base_url + "?rk=" + quote(address, safe="")
                   sitemap.write(f"  <url><loc>{url}</loc></url>\n")
               sitemap.write("</urlset>\n")

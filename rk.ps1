@@ -60,14 +60,16 @@ function ConvertTo-WebAddress {
   param([Parameter(Mandatory = $true)][string]$Value)
 
   $address = $Value.Trim()
-  if ($address -match "^www://") {
+  if ($address -match "^y://") {
+    $address = "https://$($address.Substring(4))"
+  } elseif ($address -match "^www://") {
     $address = "https://$($address.Substring(6))"
   } elseif ($address -match "^www\.") {
     $address = "https://$address"
   }
 
   if ($address -notmatch "^https?://") {
-    throw "Invalid web address '$Value'. Use www://, www., http://, or https://."
+    throw "Invalid web address '$Value'. Use y://, www://, www., http://, or https://."
   }
 
   $parsedAddress = $null
@@ -100,8 +102,13 @@ function Get-RkIndex {
   $indexed = New-Object "System.Collections.Generic.List[object]"
   $brokenLinks = 0
   $queue.Enqueue("rk://home/")
+  foreach ($catalogAddress in $Catalog.PSObject.Properties.Name) {
+    if ($catalogAddress -ne "rk://home/") {
+      $queue.Enqueue([string]$catalogAddress)
+    }
+  }
 
-  while ($queue.Count -gt 0 -and $visited.Count -lt 100) {
+  while ($queue.Count -gt 0) {
     $address = $queue.Dequeue()
     if (-not $visited.Add($address)) {
       continue
@@ -133,10 +140,6 @@ function Get-RkIndex {
         $queue.Enqueue($target)
       }
     }
-  }
-
-  if ($queue.Count -gt 0) {
-    throw "Crawler stopped at its 100-page safety limit."
   }
 
   return [pscustomobject]@{
@@ -346,7 +349,7 @@ function Invoke-RkServer {
     }
 
     function Register-RkProtocol {
-      foreach ($scheme in @("rk", "www")) {
+      foreach ($scheme in @("rk", "www", "y")) {
         Assert-RkProtocolRegistrationAvailable -Scheme $scheme
       }
 
@@ -354,12 +357,13 @@ function Invoke-RkServer {
       $handlerCommand = '"{0}" -NoProfile -ExecutionPolicy Bypass -File "{1}" open "%1"' -f $powershellPath, $PSCommandPath
       Set-RkProtocolRegistration -Scheme "rk" -Description "URL:RK Network" -HandlerCommand $handlerCommand
       Set-RkProtocolRegistration -Scheme "www" -Description "URL:RK Network Web Address" -HandlerCommand $handlerCommand
-      Write-Output "Registered rk:// and www:// for this Windows user. Use .\rk.ps1 unregister to remove them."
+      Set-RkProtocolRegistration -Scheme "y" -Description "URL:Y Web Address" -HandlerCommand $handlerCommand
+      Write-Output "Registered rk://, www://, and y:// for this Windows user. Use .\rk.ps1 unregister to remove them."
     }
 
     function Unregister-RkProtocol {
       $removedSchemes = @()
-      foreach ($scheme in @("rk", "www")) {
+      foreach ($scheme in @("rk", "www", "y")) {
         $protocolKey = "HKCU:\Software\Classes\$scheme"
         $existing = Get-ItemProperty -LiteralPath $protocolKey -ErrorAction SilentlyContinue
         $owner = if ($existing) { $existing.PSObject.Properties["RKNetworkHandler"] } else { $null }
@@ -384,10 +388,10 @@ RK Network local tools
       .\rk.ps1 search WORDS          Search the crawled local pages
       .\rk.ps1 serve                 Serve the browser app at http://localhost:8765/
       .\rk.ps1 desktop               Open the standalone RK desktop app
-      .\rk.ps1 register              Register rk:// and www:// for this Windows user
+      .\rk.ps1 register              Register rk://, www://, and y:// for this Windows user
       .\rk.ps1 unregister            Remove RK Network's URL registrations
       .\rk.ps1 open rk://home/       Open an RK address in the desktop app
-      .\rk.ps1 open www://example.com  Open a web address in your default browser
+      .\rk.ps1 open y://example.com    Open a website using the y:// HTTPS alias
 
 The crawler reads Sites\RK Network\sites.json. The server listens on localhost.
 "@
@@ -440,14 +444,14 @@ The crawler reads Sites\RK Network\sites.json. The server listens on localhost.
   }
   "open" {
     if (-not $Arguments -or $Arguments.Count -ne 1) {
-      throw "Provide one RK or web address, for example: .\rk.ps1 open rk://home/ or .\rk.ps1 open www://example.com"
+      throw "Provide one RK or web address, for example: .\rk.ps1 open rk://home/ or .\rk.ps1 open y://example.com"
     }
 
     $destination = $Arguments[0]
-    if ($destination -match "^(www://|www\.|https?://)") {
+    if ($destination -match "^(y://|www://|www\.|https?://)") {
       $webAddress = ConvertTo-WebAddress -Value $destination
       Start-Process -FilePath $webAddress
-      Write-Output "Opened $webAddress in the default browser."
+      Write-Output "Opened $destination as $webAddress in the default browser."
     } else {
       $address = ConvertTo-RkAddress -Value $destination
       Invoke-RkDesktop -Address $address

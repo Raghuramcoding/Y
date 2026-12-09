@@ -60,7 +60,9 @@
 
   function normalizeWebAddress(value) {
     let address = value.trim();
-    if (/^www:\/\//i.test(address)) {
+    if (/^y:\/\//i.test(address)) {
+      address = "https://" + address.slice(4);
+    } else if (/^www:\/\//i.test(address)) {
       address = "https://" + address.slice(6);
     } else if (/^www\./i.test(address)) {
       address = "https://" + address;
@@ -175,7 +177,7 @@
       title.textContent = "This RK address isn't in the local network.";
       const explanation = document.createElement("p");
       explanation.className = "not-found-copy";
-      explanation.textContent = "The preview can only open pages included in its local catalog.";
+      explanation.textContent = "The browser can only open addresses listed in the published RK directory.";
       const homeLink = makeInternalLink("Return to RK home", "rk://home/", "text-link");
 
       notFoundView.append(label, title, explanation, homeLink);
@@ -185,6 +187,24 @@
 
     pageView.hidden = false;
     pageView.replaceChildren();
+
+    if (page.siteUrl) {
+      let siteUrl;
+      try {
+        siteUrl = new URL(page.siteUrl);
+      } catch (error) {
+        pageView.textContent = "This RK address has an invalid remote website URL.";
+        setStatus("Invalid remote website URL");
+        return;
+      }
+      if (!/^https?:$/.test(siteUrl.protocol) || !siteUrl.hostname || siteUrl.username || siteUrl.password) {
+        pageView.textContent = "Remote RK websites must use a public HTTP or HTTPS address.";
+        setStatus("Invalid remote website URL");
+        return;
+      }
+      window.location.replace(siteUrl.href);
+      return;
+    }
 
     if (page.file) {
       if (!/^[A-Za-z0-9._-]+\.html$/.test(page.file)) {
@@ -244,10 +264,10 @@
 
   function navigate(value, addHistory) {
     const rawAddress = value.trim();
-    if (/^(?:www:\/\/|www\.|https?:\/\/)/i.test(rawAddress)) {
+    if (/^(?:y:\/\/|www:\/\/|www\.|https?:\/\/)/i.test(rawAddress)) {
       const webAddress = normalizeWebAddress(rawAddress);
       if (!webAddress) {
-        setStatus("Enter a valid www://, http://, or https:// address.");
+        setStatus("Enter a valid y://, www://, http://, or https:// address.");
         addressInput.setAttribute("aria-invalid", "true");
         return;
       }
@@ -312,7 +332,9 @@
     setStatus("Crawling the RK network…");
 
     window.setTimeout(function () {
-      const queue = ["rk://home/"];
+      const queue = ["rk://home/"].concat(Object.keys(pages).filter(function (address) {
+        return address !== "rk://home/";
+      }));
       const visited = new Set();
       const nextIndex = new Map();
       let brokenLinks = 0;

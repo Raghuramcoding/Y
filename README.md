@@ -10,7 +10,7 @@ GitHub Pages can host this public repository at no cost. The repository is publi
 2. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
 3. The included workflow validates the catalog and deploys the static site. Check the **Actions** tab for its result.
 
-The public URL will be [https://raghuramcoding.github.io/Y/](https://raghuramcoding.github.io/Y/). Each RK page gets a shareable URL with its address in the `rk` query parameter. The workflow publishes only the browser assets and catalog, not the command-line or desktop scripts.
+The public URL will be [https://raghuramcoding.github.io/Y/](https://raghuramcoding.github.io/Y/). Each RK page gets a shareable URL with its address in the `rk` query parameter. The workflow publishes only the browser assets and catalog, not the command-line or desktop scripts. Remote sites listed in the catalog stay hosted by their owners and are opened directly from their public HTTP(S) URL.
 
 ## Moderated page submissions
 
@@ -36,15 +36,15 @@ Run:
 
 This opens RK in a standalone app window using Microsoft Edge or Google Chrome, starts a local-only server on an available port, and stops the server when the app window closes. The app uses a temporary browser profile for this run. This desktop shell still uses the installed browser engine; it does not register `rk://` with Windows automatically.
 
-In the RK address bar, `rk://` addresses open in RK, while `www://`, `http://`, and `https://` addresses open in a regular browser tab. `www://example.com` is a convenience alias for `https://example.com`, not a new internet protocol.
+In the RK address bar, `rk://` addresses open in RK, while `y://`, `www://`, `http://`, and `https://` addresses open in a regular browser tab. `y://example.com` is a friendly address alias that opens `https://example.com`; the website connection still uses HTTPS encryption and transport.
 
-To let Windows dispatch raw `rk://` and `www://` links to RK Network, registration is available as an explicit, per-user opt-in:
+To let Windows dispatch raw `rk://`, `www://`, and `y://` links, registration is available as an explicit, per-user opt-in:
 
 ```powershell
 .\rk.ps1 register
 ```
 
-After registering, opening an `rk://` link starts the RK desktop app at that address; `www://` opens the matching HTTPS page in your default browser. Registration refuses to overwrite handlers it does not own. Remove RK Network's handlers with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
+After registering, opening an `rk://` link starts the RK desktop app at that address; `y://` opens the matching HTTPS page in your default browser. Registration refuses to overwrite handlers it does not own. Remove RK Network's handlers with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
 
 ## Try the custom RK rendering engine
 
@@ -54,7 +54,7 @@ It is not yet a general-purpose or modern-web-compatible browser. CSS stylesheet
 
 ## Connect your browser's address bar to RK
 
-Use the extension in [Extensions/RK Protocol](Extensions/RK%20Protocol/README.md) to find and open RK sites from Chrome, Chromium-based browsers, or Firefox. Type `rk` and press **Space** in the address bar, then enter an RK address, search term, or `www://` address.
+Use the extension in [Extensions/RK Protocol](Extensions/RK%20Protocol/README.md) to find and open RK sites from Chrome, Chromium-based browsers, or Firefox. Type `rk` and press **Space** in the address bar, then enter an RK address, search term, or `y://` website address.
 
 ## Use the command-line crawler and search
 
@@ -64,7 +64,7 @@ Use the extension in [Extensions/RK Protocol](Extensions/RK%20Protocol/README.md
 .\rk.ps1 search "page publishing"
 ```
 
-The CLI and browser both read `Sites\RK Network\sites.json`. The crawler starts at `rk://home/`, follows RK links, and visits each discovered page once. Search ranks title matches above summary matches and page-text matches. The index is rebuilt from the local catalog each time a command runs.
+The CLI and browser both read `Sites\RK Network\sites.json`. The crawler starts at `rk://home/`, indexes every reviewed directory entry, and follows RK links. Search includes remote-site titles and summaries without downloading the external page. It ranks title matches above summary matches and page-text matches. The browser builds its index from the published catalog; each CLI command rebuilds its index from the local catalog.
 
 If PowerShell prevents running local scripts, start it with a process-scoped policy override:
 
@@ -74,14 +74,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\rk.ps1 crawl
 
 ## Add a page
 
-Use **Add a site** in the RK browser to open the short site-suggestion form (GitHub sign-in required). Suggestions are reviewed before publication. To add a page yourself, open a pull request with an entry in `Sites\RK Network\sites.json`, using a unique `rk://` address as the key. Include a title, category, summary, paragraphs, and links to other RK pages. Link it from a page reachable from `rk://home/` so the crawler can discover it.
+Use **Add a site** in the RK browser to open the short site-suggestion form (GitHub sign-in required). Suggestions are reviewed before publication. To add a page yourself, open a pull request with an entry in `Sites\RK Network\sites.json`, using a unique `rk://` address as the key. Include a title, category, summary, paragraphs, and links to other RK pages. Every reviewed entry appears in the directory and search; linking it from another page also helps visitors navigate to it.
 
-To give a page its own HTML design, add the HTML file beside the browser files and set its catalog entry's `file` field to that filename. Opening its RK address loads the standalone HTML as a full page, the crawler indexes its catalog text, and GitHub Pages deploys the HTML file.
+To give a page its own HTML design hosted by RK, add the HTML file beside the browser files and set its catalog entry's `file` field to that filename. To list a website you already host publicly, set the entry's `siteUrl` to its absolute `https://` or `http://` address instead; its content stays on your host and opens as a full page. An entry may use `file` or `siteUrl`, but not both. Both kinds need reviewed title, summary, searchable text, and RK links in `sites.json`.
 
 ## Scope and next steps
 
-- `rk://` is the network's address format; public visitors open its pages through the GitHub Pages HTTPS gateway. Windows protocol-handler registration remains optional.
-- The crawler visits only the reviewed catalog. It does not fetch arbitrary internet sites or discover independently hosted RK peers.
+- `rk://` is the network's address format; public visitors open its pages through the GitHub Pages HTTPS gateway. `y://` is an HTTPS alias for regular websites, not a replacement for their HTTPS transport. Windows protocol-handler registration remains optional.
+- The crawler indexes reviewed catalog metadata, including remote site titles and summaries. It does not fetch arbitrary internet sites or discover peers automatically; add remote sites through the reviewed directory.
 - GitHub Pages is static hosting; it does not provide user accounts, live page publishing, or a distributed RK protocol.
 - The web app's search index is held in memory; the CLI rebuilds its index for each command.
 - The desktop app is a standalone window around the local RK browser, not a new browser engine.

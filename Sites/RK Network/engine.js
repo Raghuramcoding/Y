@@ -384,6 +384,26 @@
     return "rk://" + host + path;
   }
 
+  function normalizeWebAddress(value) {
+    let address = value.trim();
+    if (/^y:\/\//i.test(address)) {
+      address = "https://" + address.slice(4);
+    }
+
+    let parsed;
+    try {
+      parsed = new URL(address);
+    } catch (error) {
+      return null;
+    }
+
+    if (!/^https?:$/.test(parsed.protocol.toLowerCase()) || !parsed.hostname ||
+        parsed.username || parsed.password) {
+      return null;
+    }
+    return parsed.href;
+  }
+
   function makeMarkup(address) {
     const page = catalog[address];
     if (page) return getPageMarkup(address, page);
@@ -408,11 +428,45 @@
   }
 
   function navigate(value, addHistory) {
+    const rawAddress = value.trim();
+    if (/^y:\/\//i.test(rawAddress)) {
+      const webAddress = normalizeWebAddress(rawAddress);
+      if (!webAddress) {
+        status.textContent = "Enter a valid y:// website address.";
+        return;
+      }
+      const webWindow = window.open(webAddress, "_blank");
+      if (webWindow) {
+        webWindow.opener = null;
+        status.textContent = "Opened " + webAddress + " in a new tab";
+      } else {
+        status.textContent = "The browser blocked the new tab. Allow pop-ups to open this website.";
+      }
+      return;
+    }
+
     let address;
     try {
       address = normalizeAddress(value);
     } catch (error) {
       status.textContent = error.message;
+      return;
+    }
+
+    const page = catalog && catalog[address];
+    if (page && page.siteUrl) {
+      let siteUrl;
+      try {
+        siteUrl = new URL(page.siteUrl);
+      } catch (error) {
+        status.textContent = "This RK address has an invalid remote website URL.";
+        return;
+      }
+      if (!/^https?:$/.test(siteUrl.protocol) || !siteUrl.hostname || siteUrl.username || siteUrl.password) {
+        status.textContent = "Remote RK websites must use a public HTTP or HTTPS address.";
+        return;
+      }
+      window.location.assign(siteUrl.href);
       return;
     }
 
@@ -477,6 +531,6 @@
     if (lastMarkup) paint(lastMarkup);
   });
 
-  window.RKEngine = Object.freeze({ parseHtml: parseHtml, normalizeAddress: normalizeAddress });
+  window.RKEngine = Object.freeze({ parseHtml: parseHtml, normalizeAddress: normalizeAddress, normalizeWebAddress: normalizeWebAddress });
   loadCatalog();
 }());

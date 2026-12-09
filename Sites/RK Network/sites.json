@@ -19,10 +19,10 @@
   "rk://docs/protocol": {
     "title": "The RK protocol",
     "category": "FOUNDATIONS",
-    "summary": "An introduction to rk:// names and how this prototype resolves them.",
+    "summary": "An introduction to rk:// names and how the public RK directory resolves them.",
     "paragraphs": [
       "A protocol gives software a shared way to name and exchange information. RK uses the rk:// scheme to identify a page and the host and path after it to locate that page in the network.",
-      "For example, rk://docs/protocol names this page. In this first prototype, the RK browser resolves addresses from a local catalog. A future network protocol will need published rules for transport, identity, security, and interoperability."
+      "For example, rk://docs/protocol names this page. The RK browser resolves addresses from its published directory. Directory entries can point to pages hosted on other public HTTP or HTTPS websites without copying those pages into RK. A future distributed protocol will need published rules for discovery, identity, security, and interoperability."
     ],
     "links": [
       { "label": "Browse the home page", "url": "rk://home/" },
@@ -46,10 +46,10 @@
   "rk://tools/crawler": {
     "title": "The RK crawler",
     "category": "TOOLS",
-    "summary": "A link-following crawler discovers RK pages and adds them to the local search index.",
+    "summary": "The crawler indexes every reviewed RK directory entry and follows RK links, including entries for remote sites.",
     "paragraphs": [
-      "The crawler starts from rk://home/, visits each known page once, and follows its RK links. A visited set prevents cycles from making it loop forever.",
-      "This preview crawls the bundled sample network only. A production crawler will need publisher permissions, rate limits, robots-style controls, and clear rules for handling untrusted pages."
+      "The crawler starts at rk://home/, indexes every reviewed directory entry once, and follows known RK links. A visited set prevents cycles from making it loop forever.",
+      "For remote entries it indexes the reviewed title, summary, and description from the RK directory; it does not fetch the hosted site's content. Broader crawling will need publisher permissions, rate limits, robots-style controls, and clear rules for handling untrusted pages."
     ],
     "links": [
       { "label": "Search and discovery", "url": "rk://tools/search" },
@@ -74,10 +74,10 @@
   "rk://guides/pages": {
     "title": "Making an RK page",
     "category": "GUIDES",
-    "summary": "Pages in the preview are simple documents with a title, text, summary, and RK links.",
+    "summary": "RK directory entries describe pages with a title, summary, searchable text, links, and optional public hosting.",
     "paragraphs": [
       "A page needs a stable address, a useful title, and readable content. Links connect it to other pages and help both readers and crawlers move around the network.",
-      "The shared sites.json catalog lives beside the browser files in Sites/RK Network. The browser renders these pages and the crawler indexes their text."
+      "The reviewed sites.json directory lives beside the browser files in Sites/RK Network. Add a siteUrl to point an RK address at an already hosted public HTTP or HTTPS page; its files stay on that host. The crawler indexes the directory metadata and does not fetch external page contents."
     ],
     "links": [
       { "label": "How RK addresses work", "url": "rk://docs/protocol" },

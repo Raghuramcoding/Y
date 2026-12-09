@@ -7,7 +7,7 @@
   <meta name="description" content="An experimental RK browser with its own markup parser and canvas renderer.">
   <title>RK Engine</title>
   <link rel="stylesheet" href="engine.css">
-  <script src="engine.js?v=3" defer></script>
+  <script src="engine.js?v=5" defer></script>
 </head>
 <body>
   <header class="engine-header">
@@ -22,7 +22,7 @@
     <form id="engine-address-form" class="address-bar">
       <button id="engine-back" type="button" aria-label="Go back" title="Go back" disabled>←</button>
       <button id="engine-forward" type="button" aria-label="Go forward" title="Go forward" disabled>→</button>
-      <input id="engine-address" aria-label="RK address" autocomplete="off" spellcheck="false" value="rk://home/">
+      <input id="engine-address" aria-label="RK or web address" autocomplete="off" spellcheck="false" value="rk://home/">
       <button class="go-button" type="submit">GO</button>
     </form>
 
@@ -34,11 +34,11 @@
 
     <footer>
       <span id="engine-status" role="status">Starting custom renderer...</span>
-      <span>HTML subset · RK catalog · scripts disabled</span>
+      <span>HTML subset · RK catalog · y:// web links</span>
     </footer>
 
     <aside class="engine-note">
-      <strong>First milestone:</strong> this prototype parses a small HTML subset into its own document tree and computes text layout before painting through Canvas. The controls and canvas still run inside a regular browser. CSS stylesheets, JavaScript execution, images, forms, and arbitrary web fetching are not implemented yet.
+      <strong>First milestone:</strong> this prototype parses a small HTML subset into its own document tree and computes text layout before painting through Canvas. The controls and canvas still run inside a regular browser. CSS stylesheets, JavaScript execution, images, forms, and arbitrary web fetching are not implemented yet. A y:// address opens its HTTPS destination in a new browser tab.
     </aside>
   </main>
 </body>
