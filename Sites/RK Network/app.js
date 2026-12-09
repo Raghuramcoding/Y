@@ -339,7 +339,7 @@
       const nextIndex = new Map();
       let brokenLinks = 0;
 
-      while (queue.length > 0 && visited.size < 100) {
+      while (queue.length > 0) {
         const address = queue.shift();
         if (visited.has(address)) {
           continue;
