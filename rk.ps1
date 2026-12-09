@@ -150,6 +150,9 @@ function Invoke-RkServer {
     "styles.css" = @{ Path = (Join-Path $sitePath "styles.css"); ContentType = "text/css; charset=utf-8" }
     "sites.json" = @{ Path = (Join-Path $sitePath "sites.json"); ContentType = "application/json; charset=utf-8" }
   }
+  Get-ChildItem -LiteralPath $sitePath -Filter "*.html" -File | ForEach-Object {
+    $files[$_.Name] = @{ Path = $_.FullName; ContentType = "text/html; charset=utf-8" }
+  }
   $listener = New-Object System.Net.HttpListener
   $listener.Prefixes.Add($baseUrl)
 

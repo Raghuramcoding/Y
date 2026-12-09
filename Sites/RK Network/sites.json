@@ -11,7 +11,8 @@
       { "label": "How RK addresses work", "url": "rk://docs/protocol" },
       { "label": "Meet the crawler", "url": "rk://tools/crawler" },
       { "label": "Search and discovery", "url": "rk://tools/search" },
-      { "label": "Make a page", "url": "rk://guides/pages" }
+      { "label": "Make a page", "url": "rk://guides/pages" },
+      { "label": "The Quiet Orbit", "url": "rk://observatory/quiet-orbit" }
     ]
   },
   "rk://docs/protocol": {
@@ -82,5 +83,19 @@
       { "label": "Meet the crawler", "url": "rk://tools/crawler" },
       { "label": "Browse the home page", "url": "rk://home/" }
     ]
+  },
+  "rk://observatory/quiet-orbit": {
+    "title": "The Quiet Orbit",
+    "category": "INDEPENDENT SITE",
+    "summary": "A visual field note from the RK Observatory about a small world moving through a wide, quiet sky.",
+    "paragraphs": [
+      "The Quiet Orbit is a standalone HTML site with its own visual style, published inside the RK Network.",
+      "Its rk:// address is rk://observatory/quiet-orbit. The crawler indexes this catalog summary while the browser opens the separate HTML page."
+    ],
+    "links": [
+      { "label": "Return to RK home", "url": "rk://home/" },
+      { "label": "Read the RK protocol", "url": "rk://docs/protocol" }
+    ],
+    "file": "quiet-orbit.html"
   }
 }

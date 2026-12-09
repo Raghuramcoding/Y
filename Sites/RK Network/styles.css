@@ -330,6 +330,16 @@ main {
   padding: 32px;
 }
 
+.standalone-site-frame {
+  display: block;
+  width: calc(100% + 64px);
+  min-height: 790px;
+  margin: -32px;
+  border: 0;
+  border-radius: 15px;
+  background: #f5f0e5;
+}
+
 .page-heading {
   max-width: 720px;
   padding-bottom: 24px;
@@ -544,6 +554,12 @@ footer {
 
   .content-panel {
     padding: 24px 18px;
+  }
+
+  .standalone-site-frame {
+    width: calc(100% + 36px);
+    min-height: 820px;
+    margin: -24px -18px;
   }
 
   .link-list {

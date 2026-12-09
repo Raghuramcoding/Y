@@ -99,6 +99,17 @@
     pageView.hidden = false;
     pageView.replaceChildren();
 
+    if (page.file) {
+      const frame = document.createElement("iframe");
+      frame.className = "standalone-site-frame";
+      frame.title = page.title;
+      frame.src = page.file;
+      frame.setAttribute("sandbox", "allow-same-origin allow-top-navigation-by-user-activation");
+      pageView.appendChild(frame);
+      setStatus("Viewing " + address);
+      return;
+    }
+
     const header = document.createElement("div");
     header.className = "page-heading";
     const category = document.createElement("p");

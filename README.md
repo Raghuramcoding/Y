@@ -64,6 +64,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\rk.ps1 crawl
 
 The website's HTML and assets live in `Sites\RK Network\`. Add a page to `Sites\RK Network\sites.json`, using an `rk://` address as the key. Each page needs a title, category, summary, paragraphs, and links to other RK pages. Link from a page reachable from `rk://home/` for the crawler to discover it.
 
+To give a page its own HTML design, add the HTML file beside the browser files and set its catalog entry's `file` field to that filename. The browser embeds that standalone page at its RK address, the crawler indexes its catalog text, and GitHub Pages deploys the HTML file.
+
 ## Scope and next steps
 
 - `rk://` is the network's address format; public visitors open its pages through the GitHub Pages HTTPS gateway. Windows protocol-handler registration remains optional.

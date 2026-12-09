@@ -22,6 +22,7 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import os
           import re
 
           with open("Sites/RK Network/sites.json", encoding="utf-8") as catalog_file:
@@ -51,6 +52,12 @@ jobs:
                   target = link.get("url")
                   if not isinstance(target, str) or target not in pages:
                       raise SystemExit(f"Page {address} links to an unknown RK address: {target}")
+              standalone_file = page.get("file")
+              if standalone_file is not None:
+                  if not isinstance(standalone_file, str) or not re.fullmatch(r"[A-Za-z0-9._-]+\.html", standalone_file):
+                      raise SystemExit(f"Page {address} has an invalid standalone HTML filename.")
+                  if not os.path.isfile(os.path.join("Sites/RK Network", standalone_file)):
+                      raise SystemExit(f"Standalone HTML file not found for {address}: {standalone_file}")
 
           print(f"Validated {len(pages)} RK pages.")
           PY
@@ -74,7 +81,8 @@ jobs:
       - name: Build static RK site
         run: |
           mkdir -p _site
-          cp "Sites/RK Network/index.html" "Sites/RK Network/app.js" "Sites/RK Network/styles.css" "Sites/RK Network/sites.json" robots.txt _site/
+          cp "Sites/RK Network/"*.html _site/
+          cp "Sites/RK Network/app.js" "Sites/RK Network/styles.css" "Sites/RK Network/sites.json" robots.txt _site/
           python - <<'PY'
           import json
           from urllib.parse import quote
