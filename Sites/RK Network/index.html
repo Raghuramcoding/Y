@@ -15,6 +15,10 @@
       <span class="brand-mark">RK</span>
       <span>NETWORK<span class="brand-subtitle">A small web of our own</span></span>
     </a>
+    <nav class="site-actions" aria-label="Site actions">
+      <button class="nav-button" id="directory-button" type="button">Find sites</button>
+      <a class="add-site-button" href="https://github.com/Raghuramcoding/Y/issues/new?template=new-site.yml" target="_blank" rel="noopener noreferrer">Add a site</a>
+    </nav>
     <div class="topbar-note"><span class="live-dot"></span> LOCAL NETWORK</div>
   </header>
 
@@ -50,9 +54,23 @@
           <button type="submit">SEARCH <span aria-hidden="true">↗</span></button>
         </div>
       </form>
-      <p class="search-hint">Results come from pages discovered by the RK crawler.</p>
+      <p class="search-hint">Search indexed pages, or browse every website in the directory.</p>
     </section>
 
+    <section id="directory-view" class="content-panel" aria-live="polite" hidden>
+      <div class="directory-heading">
+        <div>
+          <p class="eyebrow">RK DIRECTORY</p>
+          <h1>Find a website</h1>
+          <p class="page-summary">Browse every site in the RK Network, or filter by its name, address, category, or topic.</p>
+        </div>
+        <a class="add-site-button" href="https://github.com/Raghuramcoding/Y/issues/new?template=new-site.yml" target="_blank" rel="noopener noreferrer">Add a site <span aria-hidden="true">↗</span></a>
+      </div>
+      <label class="directory-filter-label" for="directory-search">Filter websites</label>
+      <input id="directory-search" class="directory-search" type="search" placeholder="Try “observatory” or “tools”" autocomplete="off">
+      <p id="directory-count" class="result-count" aria-live="polite"></p>
+      <div id="directory-list" class="directory-list"></div>
+    </section>
     <section id="page-view" class="content-panel" aria-live="polite"></section>
     <section id="search-view" class="content-panel" aria-live="polite" hidden></section>
     <section id="not-found-view" class="content-panel" aria-live="polite" hidden></section>

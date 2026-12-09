@@ -1,0 +1,51 @@
+name: Suggest a new RK site
+description: Propose a website for the RK Network directory.
+title: "[Site suggestion]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a new RK site for review. It will not be published automatically. Please do not include private information, scripts, or content you do not have permission to share.
+  - type: input
+    id: address
+    attributes:
+      label: Proposed RK address
+      description: Choose a short, readable address that starts with rk://.
+      placeholder: rk://example/my-site
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Site title
+      placeholder: My new RK site
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What is this site about?
+      description: Write a short description to help people find it in the directory.
+      placeholder: This site is about...
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: What should visitors find on the site?
+      description: Describe the content or pages you would like to add.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Related RK addresses
+      description: Optional. List existing RK pages this site should link to.
+      placeholder: rk://home/
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission and safety
+      options:
+        - label: I have permission to share this content, and it contains no private information or executable scripts.
+          required: true

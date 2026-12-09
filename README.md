@@ -62,7 +62,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\rk.ps1 crawl
 
 ## Add a page
 
-The website's HTML and assets live in `Sites\RK Network\`. Add a page to `Sites\RK Network\sites.json`, using an `rk://` address as the key. Each page needs a title, category, summary, paragraphs, and links to other RK pages. Link from a page reachable from `rk://home/` for the crawler to discover it.
+Use **Add a site** in the RK browser to open the short site-suggestion form. Suggestions are reviewed before publication. To add a page yourself, open a pull request with an entry in `Sites\RK Network\sites.json`, using a unique `rk://` address as the key. Include a title, category, summary, paragraphs, and links to other RK pages. Link it from a page reachable from `rk://home/` so the crawler can discover it.
 
 To give a page its own HTML design, add the HTML file beside the browser files and set its catalog entry's `file` field to that filename. Opening its RK address loads the standalone HTML as a full page, the crawler indexes its catalog text, and GitHub Pages deploys the HTML file.
 

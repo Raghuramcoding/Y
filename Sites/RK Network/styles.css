@@ -82,6 +82,45 @@ footer {
   letter-spacing: 0.025em;
 }
 
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.nav-button,
+.add-site-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: #dce8dd;
+  background: #141d19;
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-button {
+  cursor: pointer;
+}
+
+.nav-button:hover,
+.add-site-button:hover {
+  border-color: #577245;
+  background: #1b281f;
+}
+
+.add-site-button {
+  border-color: rgba(182, 242, 123, 0.35);
+  color: var(--green);
+}
+
 .topbar-note,
 .eyebrow,
 .index-count span:last-child,
@@ -330,6 +369,89 @@ main {
   padding: 32px;
 }
 
+.directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.directory-heading .page-summary {
+  margin-bottom: 0;
+}
+
+.directory-filter-label {
+  display: block;
+  margin: 20px 0 9px;
+  color: #cbd7ce;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.directory-search {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid #34463a;
+  border-radius: 9px;
+  outline: 0;
+  color: var(--text);
+  background: #101815;
+  font-size: 13px;
+}
+
+.directory-search:focus {
+  border-color: var(--green);
+}
+
+.directory-search::placeholder {
+  color: #718077;
+}
+
+.directory-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.directory-card {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #141d19;
+}
+
+.directory-card .eyebrow {
+  margin-bottom: 8px;
+  font-size: 9px;
+}
+
+.directory-title {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.directory-title:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+.directory-card .page-address {
+  margin-top: 7px;
+  font-size: 10px;
+}
+
+.directory-summary {
+  margin: 10px 0 0;
+  color: #c2cec5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .page-heading {
   max-width: 720px;
   padding-bottom: 24px;
@@ -496,6 +618,22 @@ footer {
     width: min(100% - 28px, 600px);
   }
 
+  .topbar {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px 0;
+  }
+
+  .site-actions {
+    margin-left: auto;
+  }
+
+  .topbar-note {
+    display: none;
+  }
+
   .browser {
     flex-wrap: wrap;
     gap: 8px;
@@ -544,6 +682,15 @@ footer {
 
   .content-panel {
     padding: 24px 18px;
+  }
+
+  .directory-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .directory-list {
+    grid-template-columns: 1fr;
   }
 
   .link-list {

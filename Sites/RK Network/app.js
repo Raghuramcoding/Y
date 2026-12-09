@@ -6,6 +6,11 @@
   const addressInput = document.getElementById("address-input");
   const searchForm = document.getElementById("search-form");
   const searchInput = document.getElementById("search-input");
+  const directoryView = document.getElementById("directory-view");
+  const directoryButton = document.getElementById("directory-button");
+  const directorySearch = document.getElementById("directory-search");
+  const directoryCount = document.getElementById("directory-count");
+  const directoryList = document.getElementById("directory-list");
   const pageView = document.getElementById("page-view");
   const searchView = document.getElementById("search-view");
   const notFoundView = document.getElementById("not-found-view");
@@ -58,9 +63,65 @@
   }
 
   function hideViews() {
+    directoryView.hidden = true;
     pageView.hidden = true;
     searchView.hidden = true;
     notFoundView.hidden = true;
+  }
+
+  function renderDirectory(query) {
+    if (!pages) {
+      setStatus("Loading the RK page catalog…");
+      return;
+    }
+
+    const filter = query.trim().toLowerCase();
+    const entries = Object.entries(pages).map(function (entry) {
+      return { address: entry[0], page: entry[1] };
+    }).filter(function (entry) {
+      const searchable = [
+        entry.address,
+        entry.page.title,
+        entry.page.category,
+        entry.page.summary
+      ].join(" ").toLowerCase();
+      return searchable.includes(filter);
+    }).sort(function (left, right) {
+      return left.page.title.localeCompare(right.page.title);
+    });
+
+    hideViews();
+    directoryView.hidden = false;
+    directoryList.replaceChildren();
+    const total = Object.keys(pages).length;
+    directoryCount.textContent = entries.length + " of " + total +
+      (total === 1 ? " website" : " websites");
+
+    if (entries.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "not-found-copy";
+      empty.textContent = "No websites match that filter. Try another word or add a site.";
+      directoryList.appendChild(empty);
+    }
+
+    entries.forEach(function (entry) {
+      const card = document.createElement("article");
+      card.className = "directory-card";
+      const category = document.createElement("p");
+      category.className = "eyebrow";
+      category.textContent = entry.page.category;
+      const link = makeInternalLink(entry.page.title, entry.address, "directory-title");
+      const address = document.createElement("p");
+      address.className = "page-address";
+      address.textContent = entry.address;
+      const summary = document.createElement("p");
+      summary.className = "directory-summary";
+      summary.textContent = entry.page.summary;
+      card.append(category, link, address, summary);
+      directoryList.appendChild(card);
+    });
+
+    setStatus("Showing " + entries.length + " of " + total + " websites");
   }
 
   function makeInternalLink(label, address, className) {
@@ -334,6 +395,14 @@
     } else {
       renderSearch(searchInput.value.trim());
     }
+  });
+
+  directoryButton.addEventListener("click", function () {
+    renderDirectory(directorySearch.value);
+  });
+
+  directorySearch.addEventListener("input", function () {
+    renderDirectory(directorySearch.value);
   });
 
   document.addEventListener("click", function (event) {
