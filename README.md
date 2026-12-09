@@ -1,2 +1,75 @@
-# Y
-My version of the world wide web
+# RK Network
+
+RK Network is an early public-network prototype: it has an `rk://` address bar, a linked page catalog, a link-following crawler, and text search. The first public version is read-only for visitors; pages are added through reviewed GitHub pull requests.
+
+## Publish on GitHub Pages
+
+GitHub Pages can host this public repository at no cost. The repository is public, but Pages must be enabled and the current working-tree changes must be pushed to GitHub before the site can go live.
+
+1. Push the project to the `main` branch of `Raghuramcoding/Y`.
+2. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
+3. The included workflow validates the catalog and deploys the static site. Check the **Actions** tab for its result.
+
+The public URL will be [https://raghuramcoding.github.io/Y/](https://raghuramcoding.github.io/Y/). Each RK page gets a shareable URL with its address in the `rk` query parameter. The workflow publishes only the browser assets and catalog, not the command-line or desktop scripts.
+
+## Moderated page submissions
+
+Visitors can browse and search but cannot publish directly. Anyone can propose a page by opening a pull request that edits `sites.json`; the workflow checks the JSON structure and links. Review submissions before merging. For enforced moderation, enable a branch ruleset requiring a pull request and an approving review on `main`; `.github/CODEOWNERS` requests review from the repository owner.
+
+## Run the browser
+
+In PowerShell, from this folder, run:
+
+```powershell
+.\rk.ps1 serve
+```
+
+Open [http://localhost:8765/](http://localhost:8765/) in a browser. Keep the PowerShell window open while using the app; press **Ctrl+C** there to stop the local server. The server binds to localhost and serves only the app's four required files.
+
+## Run the desktop app
+
+Run:
+
+```powershell
+.\rk.ps1 desktop
+```
+
+This opens RK in a standalone app window using Microsoft Edge or Google Chrome, starts a local-only server on an available port, and stops the server when the app window closes. The app uses a temporary browser profile for this run. This desktop shell still uses the installed browser engine; it does not register `rk://` with Windows automatically.
+
+To let Windows open RK addresses in this app, registration is available as an explicit, per-user opt-in:
+
+```powershell
+.\rk.ps1 register
+```
+
+After registering, opening an `rk://` link starts the RK desktop app at that address. The command refuses to overwrite a registration it does not own. Remove RK Network's handler with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
+
+## Use the command-line crawler and search
+
+```powershell
+.\rk.ps1 crawl
+.\rk.ps1 search protocol
+.\rk.ps1 search "page publishing"
+```
+
+The CLI and browser both read `sites.json`. The crawler starts at `rk://home/`, follows RK links, and visits each discovered page once. Search ranks title matches above summary matches and page-text matches. The index is rebuilt from the local catalog each time a command runs.
+
+If PowerShell prevents running local scripts, start it with a process-scoped policy override:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\rk.ps1 crawl
+```
+
+## Add a page
+
+Add a page to `sites.json`, using an `rk://` address as the key. Each page needs a title, category, summary, paragraphs, and links to other RK pages. Link from a page reachable from `rk://home/` for the crawler to discover it.
+
+## Scope and next steps
+
+- `rk://` is the network's address format; public visitors open its pages through the GitHub Pages HTTPS gateway. Windows protocol-handler registration remains optional.
+- The crawler visits only the reviewed catalog. It does not fetch arbitrary internet sites or discover independently hosted RK peers.
+- GitHub Pages is static hosting; it does not provide user accounts, live page publishing, or a distributed RK protocol.
+- The web app's search index is held in memory; the CLI rebuilds its index for each command.
+- The desktop app is a standalone window around the local RK browser, not a new browser engine.
+
+Independent RK servers, distributed discovery, and a published interoperable protocol will be future work.

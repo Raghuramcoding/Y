@@ -1,0 +1,100 @@
+name: Publish RK Network
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Validate RK page catalog
+        run: |
+          python - <<'PY'
+          import json
+          import re
+
+          with open("sites.json", encoding="utf-8") as catalog_file:
+              pages = json.load(catalog_file)
+
+          if not isinstance(pages, dict) or "rk://home/" not in pages:
+              raise SystemExit("Catalog must be an object containing rk://home/.")
+
+          address_pattern = re.compile(r"^rk://[a-z0-9][a-z0-9.-]*(?:/[A-Za-z0-9._~%-]+)*/*$")
+          for address, page in pages.items():
+              if not address_pattern.fullmatch(address):
+                  raise SystemExit(f"Invalid RK address: {address}")
+              if not isinstance(page, dict):
+                  raise SystemExit(f"Page must be an object: {address}")
+              for field in ("title", "category", "summary"):
+                  if not isinstance(page.get(field), str) or not page[field].strip():
+                      raise SystemExit(f"Page {address} needs a non-empty {field}.")
+              if not isinstance(page.get("paragraphs"), list) or not all(
+                  isinstance(text, str) for text in page["paragraphs"]
+              ):
+                  raise SystemExit(f"Page {address} paragraphs must be a list of strings.")
+              if not isinstance(page.get("links"), list):
+                  raise SystemExit(f"Page {address} links must be a list.")
+              for link in page["links"]:
+                  if not isinstance(link, dict) or not isinstance(link.get("label"), str):
+                      raise SystemExit(f"Page {address} has a malformed link.")
+                  target = link.get("url")
+                  if not isinstance(target, str) or target not in pages:
+                      raise SystemExit(f"Page {address} links to an unknown RK address: {target}")
+
+          print(f"Validated {len(pages)} RK pages.")
+          PY
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Build static RK site
+        run: |
+          mkdir -p _site
+          cp index.html app.js styles.css sites.json robots.txt _site/
+          python - <<'PY'
+          import json
+          from urllib.parse import quote
+
+          base_url = "https://raghuramcoding.github.io/Y/"
+          with open("sites.json", encoding="utf-8") as catalog_file:
+              pages = json.load(catalog_file)
+
+          with open("_site/sitemap.xml", "w", encoding="utf-8") as sitemap:
+              sitemap.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+              sitemap.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+              for address in pages:
+                  url = base_url + "?rk=" + quote(address, safe="")
+                  sitemap.write(f"  <url><loc>{url}</loc></url>\n")
+              sitemap.write("</urlset>\n")
+          PY
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

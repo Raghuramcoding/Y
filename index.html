@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <title>RK Network</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="home-button" aria-label="RK Network home">
+      <span class="brand-mark">RK</span>
+      <span>NETWORK<span class="brand-subtitle">A small web of our own</span></span>
+    </a>
+    <div class="topbar-note"><span class="live-dot"></span> LOCAL NETWORK</div>
+  </header>
+
+  <section class="browser" aria-label="RK browser controls">
+    <div class="navigation">
+      <button class="icon-button" id="back-button" type="button" aria-label="Go back" title="Go back" disabled>←</button>
+      <button class="icon-button" id="forward-button" type="button" aria-label="Go forward" title="Go forward" disabled>→</button>
+      <button class="icon-button" id="reload-button" type="button" aria-label="Reload page" title="Reload page">↻</button>
+    </div>
+    <form id="address-form" class="address-form">
+      <span class="scheme-badge">RK://</span>
+      <input id="address-input" aria-label="RK address" autocomplete="off" spellcheck="false" value="rk://home/">
+      <button class="go-button" type="submit">GO</button>
+    </form>
+    <button class="crawl-button" id="crawl-button" type="button"><span aria-hidden="true">⌁</span> Crawl network</button>
+  </section>
+
+  <main>
+    <section class="intro-strip" aria-label="Network status">
+      <div>
+        <p class="eyebrow">YOUR NETWORK, YOUR RULES</p>
+        <p class="intro-copy">A new address space for ideas, built one link at a time.</p>
+      </div>
+      <div class="index-count"><span id="index-count">0</span><span>pages indexed</span></div>
+    </section>
+
+    <section class="search-panel" aria-label="Search RK">
+      <form id="search-form">
+        <label for="search-input">Search this network</label>
+        <div class="search-row">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Try “protocol” or “crawler”" autocomplete="off">
+          <button type="submit">SEARCH <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+      <p class="search-hint">Results come from pages discovered by the RK crawler.</p>
+    </section>
+
+    <section id="page-view" class="content-panel" aria-live="polite"></section>
+    <section id="search-view" class="content-panel" aria-live="polite" hidden></section>
+    <section id="not-found-view" class="content-panel" aria-live="polite" hidden></section>
+  </main>
+
+  <footer>
+    <span>RK NETWORK <span class="footer-divider">/</span> LOCAL PREVIEW</span>
+    <span id="status-message" role="status">Ready</span>
+  </footer>
+</body>
+</html>

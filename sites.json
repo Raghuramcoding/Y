@@ -1,0 +1,86 @@
+{
+  "rk://home/": {
+    "title": "Welcome to RK",
+    "category": "START HERE",
+    "summary": "A first stop in a small, independent network with its own addresses, browser, crawler, and search.",
+    "paragraphs": [
+      "The RK Network is an experiment in making a place for connected documents that does not depend on the familiar web's address space.",
+      "Every page has an rk:// address. Follow a link to explore, or run the crawler and search the pages it discovers."
+    ],
+    "links": [
+      { "label": "How RK addresses work", "url": "rk://docs/protocol" },
+      { "label": "Meet the crawler", "url": "rk://tools/crawler" },
+      { "label": "Search and discovery", "url": "rk://tools/search" },
+      { "label": "Make a page", "url": "rk://guides/pages" }
+    ]
+  },
+  "rk://docs/protocol": {
+    "title": "The RK protocol",
+    "category": "FOUNDATIONS",
+    "summary": "An introduction to rk:// names and how this prototype resolves them.",
+    "paragraphs": [
+      "A protocol gives software a shared way to name and exchange information. RK uses the rk:// scheme to identify a page and the host and path after it to locate that page in the network.",
+      "For example, rk://docs/protocol names this page. In this first prototype, the RK browser resolves addresses from a local catalog. A future network protocol will need published rules for transport, identity, security, and interoperability."
+    ],
+    "links": [
+      { "label": "Browse the home page", "url": "rk://home/" },
+      { "label": "Explore page publishing", "url": "rk://guides/pages" },
+      { "label": "Read the network principles", "url": "rk://docs/principles" }
+    ]
+  },
+  "rk://docs/principles": {
+    "title": "Network principles",
+    "category": "FOUNDATIONS",
+    "summary": "A few early principles for building an open and useful RK network.",
+    "paragraphs": [
+      "An independent network should make it clear who publishes a page, how a page can be found, and what happens when a page changes or disappears.",
+      "Start small, keep the format inspectable, and make the rules public. Interoperability and safety are protocol requirements, not finishing touches."
+    ],
+    "links": [
+      { "label": "The RK protocol", "url": "rk://docs/protocol" },
+      { "label": "Search and discovery", "url": "rk://tools/search" }
+    ]
+  },
+  "rk://tools/crawler": {
+    "title": "The RK crawler",
+    "category": "TOOLS",
+    "summary": "A link-following crawler discovers RK pages and adds them to the local search index.",
+    "paragraphs": [
+      "The crawler starts from rk://home/, visits each known page once, and follows its RK links. A visited set prevents cycles from making it loop forever.",
+      "This preview crawls the bundled sample network only. A production crawler will need publisher permissions, rate limits, robots-style controls, and clear rules for handling untrusted pages."
+    ],
+    "links": [
+      { "label": "Search and discovery", "url": "rk://tools/search" },
+      { "label": "Make a page", "url": "rk://guides/pages" },
+      { "label": "The RK protocol", "url": "rk://docs/protocol" }
+    ]
+  },
+  "rk://tools/search": {
+    "title": "Search and discovery",
+    "category": "TOOLS",
+    "summary": "Search ranks discovered pages by how closely their titles and text match your query.",
+    "paragraphs": [
+      "Search engines build an index so people can find pages without already knowing their addresses. RK's crawler supplies pages to this prototype's small in-memory index.",
+      "The preview favors title matches, then summaries, then page text. Search quality can grow with the network and with better ranking, language, and spam-resistance techniques."
+    ],
+    "links": [
+      { "label": "Meet the crawler", "url": "rk://tools/crawler" },
+      { "label": "Make a page", "url": "rk://guides/pages" },
+      { "label": "Browse the home page", "url": "rk://home/" }
+    ]
+  },
+  "rk://guides/pages": {
+    "title": "Making an RK page",
+    "category": "GUIDES",
+    "summary": "Pages in the preview are simple documents with a title, text, summary, and RK links.",
+    "paragraphs": [
+      "A page needs a stable address, a useful title, and readable content. Links connect it to other pages and help both readers and crawlers move around the network.",
+      "In this starter, sample pages live in sites.json as data shared by the browser and CLI. The browser renders them and the crawler indexes their text. A future publishing workflow can replace this bundled catalog."
+    ],
+    "links": [
+      { "label": "How RK addresses work", "url": "rk://docs/protocol" },
+      { "label": "Meet the crawler", "url": "rk://tools/crawler" },
+      { "label": "Browse the home page", "url": "rk://home/" }
+    ]
+  }
+}
