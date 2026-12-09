@@ -100,13 +100,15 @@
     pageView.replaceChildren();
 
     if (page.file) {
-      const frame = document.createElement("iframe");
-      frame.className = "standalone-site-frame";
-      frame.title = page.title;
-      frame.src = page.file;
-      frame.setAttribute("sandbox", "allow-same-origin allow-top-navigation-by-user-activation");
-      pageView.appendChild(frame);
-      setStatus("Viewing " + address);
+      if (!/^[A-Za-z0-9._-]+\.html$/.test(page.file)) {
+        pageView.textContent = "This RK address has an invalid standalone HTML filename.";
+        setStatus("Invalid standalone HTML filename");
+        return;
+      }
+
+      const target = new URL(page.file, window.location.href);
+      target.searchParams.set("rk", address);
+      window.location.replace(target.href);
       return;
     }
 
