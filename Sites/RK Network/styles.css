@@ -382,6 +382,13 @@ main {
   margin-bottom: 0;
 }
 
+.directory-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .directory-filter-label {
   display: block;
   margin: 20px 0 9px;
