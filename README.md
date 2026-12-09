@@ -44,6 +44,10 @@ To let Windows open RK addresses in this app, registration is available as an ex
 
 After registering, opening an `rk://` link starts the RK desktop app at that address. The command refuses to overwrite a registration it does not own. Remove RK Network's handler with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
 
+## Connect your browser's address bar to RK
+
+Use the extension in [Extensions/RK Protocol](Extensions/RK%20Protocol/README.md) to find and open RK sites from Chrome, Chromium-based browsers, or Firefox. Type `rk` and press **Space** in the address bar, then enter an RK address or search term.
+
 ## Use the command-line crawler and search
 
 ```powershell

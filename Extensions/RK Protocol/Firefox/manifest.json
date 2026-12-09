@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "RK Protocol Navigator",
+  "version": "1.0.0",
+  "description": "Find RK sites and open rk:// addresses from the address bar.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "rk-protocol-navigator@raghuramcoding.github.io"
+    }
+  },
+  "omnibox": {
+    "keyword": "rk"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "host_permissions": [
+    "https://raghuramcoding.github.io/Y/*"
+  ]
+}

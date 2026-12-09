@@ -1,0 +1,32 @@
+# RK Protocol Navigator
+
+The extension connects the browser address bar to the public RK Network. It can suggest sites from the RK catalog, open an `rk://` address, or search the RK Network.
+
+## Use it
+
+1. Focus the browser address bar.
+2. Type `rk`, then press **Space** (or **Tab**) to enter RK mode.
+3. Type a site name, topic, or address, such as `quiet orbit`, `tools/search`, or `rk://observatory/quiet-orbit`.
+4. Choose a suggested site, or press **Enter** to search the RK Network.
+
+The extension reads the public RK catalog to make suggestions. It opens sites through the RK Network's HTTPS gateway; it does not install a separate protocol handler or crawl the wider WWW.
+
+## Install in Chrome or another Chromium browser
+
+1. Open the browser's extensions page (for Chrome, `chrome://extensions`; for Edge, `edge://extensions`).
+2. Turn on **Developer mode**.
+3. Choose **Load unpacked** and select the `Chrome` folder.
+
+For browsers such as Brave or Vivaldi, use their extensions page and select the same `Chrome` folder.
+
+## Install in Firefox
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Choose **Load Temporary Add-on…**.
+3. Select `manifest.json` from the `Firefox` folder.
+
+Firefox temporary add-ons are removed when the browser closes. Permanent distribution requires signing the extension through Mozilla.
+
+## Browser address-bar limitation
+
+Browsers reserve handling of raw `rk://` URLs, so an extension cannot reliably claim them when typed by themselves. Use the `rk` address-bar keyword instead: type `rk`, press **Space**, then enter the RK address.

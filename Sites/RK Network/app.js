@@ -23,6 +23,7 @@
   let historyPosition = -1;
   let searchIndex = new Map();
   let currentAddress = "rk://home/";
+  let currentSearchQuery = null;
   let isCrawling = false;
 
   function setStatus(message) {
@@ -76,6 +77,7 @@
     }
 
     const filter = query.trim().toLowerCase();
+    const terms = filter.split(/\s+/).filter(Boolean);
     const entries = Object.entries(pages).map(function (entry) {
       return { address: entry[0], page: entry[1] };
     }).filter(function (entry) {
@@ -85,7 +87,9 @@
         entry.page.category,
         entry.page.summary
       ].join(" ").toLowerCase();
-      return searchable.includes(filter);
+      return terms.every(function (term) {
+        return searchable.includes(term);
+      });
     }).sort(function (left, right) {
       return left.page.title.localeCompare(right.page.title);
     });
@@ -232,6 +236,7 @@
     }
     addressInput.removeAttribute("aria-invalid");
     currentAddress = address;
+    currentSearchQuery = null;
     addressInput.value = address;
     window.history.replaceState(window.history.state, "", "?rk=" + encodeURIComponent(address));
     if (addHistory) {
@@ -314,6 +319,8 @@
   }
 
   function renderSearch(query) {
+    currentSearchQuery = query;
+    window.history.replaceState(window.history.state, "", "?q=" + encodeURIComponent(query));
     const terms = tokenize(query);
     hideViews();
     searchView.hidden = false;
@@ -434,6 +441,10 @@
   });
 
   document.getElementById("reload-button").addEventListener("click", function () {
+    if (currentSearchQuery !== null) {
+      window.location.reload();
+      return;
+    }
     navigate(currentAddress, false);
   });
 
@@ -453,9 +464,21 @@
       }
 
       pages = catalog;
-      const requestedAddress = new URLSearchParams(window.location.search).get("rk");
-      navigate(requestedAddress || "rk://home/", true);
-      crawlNetwork();
+      const parameters = new URLSearchParams(window.location.search);
+      const requestedAddress = parameters.get("rk");
+      const requestedQuery = parameters.get("q");
+      if (requestedQuery) {
+        searchInput.value = requestedQuery;
+        navigate("rk://home/", true);
+        window.history.replaceState(window.history.state, "", "?q=" + encodeURIComponent(requestedQuery));
+        crawlNetwork();
+        window.setTimeout(function () {
+          renderSearch(requestedQuery);
+        }, 0);
+      } else {
+        navigate(requestedAddress || "rk://home/", true);
+        crawlNetwork();
+      }
     } catch (error) {
       hideViews();
       pageView.hidden = false;
