@@ -5,9 +5,12 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $browserRoot = $PSScriptRoot
+$repositoryRoot = Split-Path -Parent $browserRoot
+$releaseRoot = Join-Path $repositoryRoot "releases"
 $packagesRoot = Join-Path $browserRoot "packages"
 $packageManifest = Join-Path $browserRoot "packages.config"
 New-Item -ItemType Directory -Path $packagesRoot -Force | Out-Null
+New-Item -ItemType Directory -Path $releaseRoot -Force | Out-Null
 $packageRequirements = @{
   "cefsharp.winforms" = @("lib\net462\CefSharp.WinForms.dll")
   "cefsharp.common" = @(
@@ -130,7 +133,7 @@ foreach ($requiredFile in $requiredRuntimeFiles) {
   }
 }
 
-$distributionPath = Join-Path $browserRoot "dist\RKBrowser"
+$distributionPath = Join-Path $releaseRoot "RKBrowser"
 if (Test-Path -LiteralPath $distributionPath) {
   Remove-Item -LiteralPath $distributionPath -Recurse -Force
 }
@@ -161,13 +164,13 @@ foreach ($package in $manifest.packages.package) {
   }
 }
 
-$portableArchive = Join-Path $browserRoot "dist\RKBrowser-Portable.zip"
+$portableArchive = Join-Path $releaseRoot "RKBrowser-Portable.zip"
 if (Test-Path -LiteralPath $portableArchive) {
   Remove-Item -LiteralPath $portableArchive -Force
 }
 Compress-Archive -Path (Join-Path $distributionPath "*") -DestinationPath $portableArchive -CompressionLevel Optimal
 
-$installerPath = Join-Path $browserRoot "dist\RKBrowser-Setup.exe"
+$installerPath = Join-Path $releaseRoot "RKBrowser-Setup.exe"
 if (Test-Path -LiteralPath $installerPath) {
   Remove-Item -LiteralPath $installerPath -Force
 }

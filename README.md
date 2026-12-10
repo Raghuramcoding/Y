@@ -34,9 +34,10 @@ Run:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\rk.ps1 desktop
 ```
 
-This opens the standalone RK Browser. It embeds the pinned Chromium engine through CefSharp and does not launch or require Microsoft Edge or Google Chrome. Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Browser\Build.ps1` to download the pinned packages, compile the x64 Windows application, and create a portable folder plus `Browser\dist\RKBrowser-Setup.exe`. The installer is per-user and does not require administrator access.
+This opens the standalone RK Browser. It embeds the pinned Chromium engine through CefSharp and does not launch or require Microsoft Edge or Google Chrome. Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Browser\Build.ps1` to download the pinned packages, compile the x64 Windows application, and create a portable folder plus `releases\RKBrowser-Setup.exe` and `releases\RKBrowser-Portable.zip`. The installer is per-user and does not require administrator access.
 
 Building requires Windows x64, .NET Framework 4.8, and an internet connection to restore the pinned packages. The portable browser is about 190 MB because it includes the Chromium runtime.
+Release artifacts are placed in the root `releases` folder. That folder is Git-ignored because the binaries exceed GitHub's 100 MiB per-file limit.
 
 RK Browser supports tabs, back/forward navigation, reload/stop, and an address bar for `rk://`, `y://`, `www://`, `http://`, and `https://` addresses. `y://example.com` and `www://example.com` are friendly aliases for `https://example.com`; the connection still uses standard HTTPS transport. Text that is not an address searches the RK Network directory.
 

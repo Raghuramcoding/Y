@@ -240,7 +240,7 @@ function Invoke-RkDesktop {
   param([string]$Address = "rk://home/")
 
   $browserCandidates = @(
-    (Join-Path $PSScriptRoot "Browser\dist\RKBrowser\RKBrowser.exe"),
+    (Join-Path $PSScriptRoot "releases\RKBrowser\RKBrowser.exe"),
     (Join-Path $PSScriptRoot "Browser\bin\Release\RKBrowser.exe")
   )
   $browserPath = $browserCandidates |
