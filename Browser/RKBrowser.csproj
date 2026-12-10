@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\CefSharp.Common.158.0.70\buildTransitive\CefSharp.Common.props" />
+  <Import Project="packages\chromiumembeddedframework.runtime.win-x64.158.0.7\buildTransitive\chromiumembeddedframework.runtime.win-x64.props" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <ProjectGuid>{CB788E7B-7337-4F91-90B2-4F65F2304E11}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>RKBrowser</RootNamespace>
+    <AssemblyName>RKBrowser</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <FileAlignment>512</FileAlignment>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <TargetFrameworkRootPath>$(MSBuildThisFileDirectory)packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\</TargetFrameworkRootPath>
+    <FrameworkPathOverride>$(MSBuildThisFileDirectory)packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\.NETFramework\v4.8</FrameworkPathOverride>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>x64</PlatformTarget>
+    <CefSharpPlatformTarget>x64</CefSharpPlatformTarget>
+    <CefSharpBuildAction>Content</CefSharpBuildAction>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <IntermediateOutputPath>obj\$(Configuration)\</IntermediateOutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <LangVersion>5</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="CefSharp">
+      <HintPath>packages\CefSharp.Common.158.0.70\lib\net462\CefSharp.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CefSharp.Core">
+      <HintPath>packages\CefSharp.Common.158.0.70\lib\net462\CefSharp.Core.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CefSharp.Core.Runtime">
+      <HintPath>packages\CefSharp.Common.158.0.70\CefSharp\x64\CefSharp.Core.Runtime.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="CefSharp.WinForms">
+      <HintPath>packages\CefSharp.WinForms.158.0.70\lib\net462\CefSharp.WinForms.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="BrowserAddress.cs" />
+    <Compile Include="BrowserForm.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="packages\CefSharp.Common.158.0.70\buildTransitive\CefSharp.Common.targets" />
+</Project>

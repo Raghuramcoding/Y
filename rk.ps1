@@ -236,84 +236,23 @@ function Invoke-RkServer {
   }
 }
 
-    function Invoke-RkDesktop {
-      param([string]$Address = "rk://home/")
+function Invoke-RkDesktop {
+  param([string]$Address = "rk://home/")
 
-      $browserCandidates = @(
-        "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
-        "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
-        "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
-        "$env:ProgramFiles(x86)\Google\Chrome\Application\chrome.exe"
-      )
-      $browserPath = $browserCandidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
-      if (-not $browserPath) {
-        throw "RK Desktop needs Microsoft Edge or Google Chrome installed."
-      }
+  $browserCandidates = @(
+    (Join-Path $PSScriptRoot "Browser\dist\RKBrowser\RKBrowser.exe"),
+    (Join-Path $PSScriptRoot "Browser\bin\Release\RKBrowser.exe")
+  )
+  $browserPath = $browserCandidates |
+    Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+    Select-Object -First 1
+  if (-not $browserPath) {
+    throw "RK Browser is not built. Run .\Browser\Build.ps1 to create the standalone browser and installer."
+  }
 
-      $portProbe = New-Object -TypeName System.Net.Sockets.TcpListener -ArgumentList ([System.Net.IPAddress]::Loopback, 0)
-      $portProbe.Start()
-      $desktopPort = [int]$portProbe.LocalEndpoint.Port
-      $portProbe.Stop()
-
-      $runId = [Guid]::NewGuid().ToString("N")
-      $profilePath = Join-Path $env:TEMP "RKNetwork-Desktop-$runId"
-      $stdoutPath = Join-Path $env:TEMP "RKNetwork-Server-$runId.out"
-      $stderrPath = Join-Path $env:TEMP "RKNetwork-Server-$runId.err"
-      $serverPath = $PSCommandPath
-      $serverArguments = "-NoProfile -ExecutionPolicy Bypass -File `"$serverPath`" serve -Port $desktopPort"
-      $serverProcess = $null
-
-      try {
-        $serverProcess = Start-Process -FilePath (Join-Path $PSHOME "powershell.exe") `
-          -ArgumentList $serverArguments -WindowStyle Hidden -PassThru `
-          -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath
-
-        $appUrl = "http://localhost:$desktopPort/?rk=$([Uri]::EscapeDataString($Address))"
-        $serverReady = $false
-        for ($attempt = 0; $attempt -lt 40; $attempt += 1) {
-          if ($serverProcess.HasExited) {
-            $serverError = if (Test-Path -LiteralPath $stderrPath) { Get-Content -LiteralPath $stderrPath -Raw } else { "" }
-            throw "The local RK server exited before it was ready. $serverError"
-          }
-
-          try {
-            $response = Invoke-WebRequest -Uri $appUrl -UseBasicParsing -TimeoutSec 2
-            if ($response.StatusCode -eq 200 -and $response.Content -match "<title>RK Network</title>") {
-              $serverReady = $true
-              break
-            }
-          } catch [System.Net.WebException] {
-            Start-Sleep -Milliseconds 250
-          }
-          Start-Sleep -Milliseconds 250
-        }
-
-        if (-not $serverReady) {
-          throw "The local RK server did not become ready at $appUrl."
-        }
-
-        $browserArguments = @(
-          "--app=$appUrl",
-          "--user-data-dir=$profilePath",
-          "--no-first-run",
-          "--disable-background-mode"
-        )
-        $browserProcess = Start-Process -FilePath $browserPath -ArgumentList $browserArguments -PassThru
-        Write-Host "RK Desktop is running in $([IO.Path]::GetFileNameWithoutExtension($browserPath)) app mode."
-        Write-Host "RK Network: $appUrl"
-        Write-Host "Close its window to stop the local RK server."
-        $browserProcess.WaitForExit()
-      } finally {
-        if ($serverProcess -and -not $serverProcess.HasExited) {
-          Stop-Process -Id $serverProcess.Id
-          $serverProcess.WaitForExit()
-        }
-        if (Test-Path -LiteralPath $profilePath) {
-          Remove-Item -LiteralPath $profilePath -Recurse -Force
-        }
-        Remove-Item -LiteralPath $stdoutPath, $stderrPath -Force -ErrorAction SilentlyContinue
-      }
-    }
+  Start-Process -FilePath $browserPath -ArgumentList @($Address)
+  Write-Output "Opened $Address in RK Browser."
+}
 
     function Assert-RkProtocolRegistrationAvailable {
       param([Parameter(Mandatory = $true)][string]$Scheme)
@@ -449,9 +388,8 @@ The crawler reads Sites\RK Network\sites.json. The server listens on localhost.
 
     $destination = $Arguments[0]
     if ($destination -match "^(y://|www://|www\.|https?://)") {
-      $webAddress = ConvertTo-WebAddress -Value $destination
-      Start-Process -FilePath $webAddress
-      Write-Output "Opened $destination as $webAddress in the default browser."
+      $null = ConvertTo-WebAddress -Value $destination
+      Invoke-RkDesktop -Address $destination
     } else {
       $address = ConvertTo-RkAddress -Value $destination
       Invoke-RkDesktop -Address $address

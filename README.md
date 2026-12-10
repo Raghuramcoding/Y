@@ -31,12 +31,14 @@ Open [http://localhost:8765/](http://localhost:8765/) in a browser. Keep the Pow
 Run:
 
 ```powershell
-.\rk.ps1 desktop
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\rk.ps1 desktop
 ```
 
-This opens RK in a standalone app window using Microsoft Edge or Google Chrome, starts a local-only server on an available port, and stops the server when the app window closes. The app uses a temporary browser profile for this run. This desktop shell still uses the installed browser engine; it does not register `rk://` with Windows automatically.
+This opens the standalone RK Browser. It embeds the pinned Chromium engine through CefSharp and does not launch or require Microsoft Edge or Google Chrome. Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Browser\Build.ps1` to download the pinned packages, compile the x64 Windows application, and create a portable folder plus `Browser\dist\RKBrowser-Setup.exe`. The installer is per-user and does not require administrator access.
 
-In the RK address bar, `rk://` addresses open in RK, while `y://`, `www://`, `http://`, and `https://` addresses open in a regular browser tab. `y://example.com` is a friendly address alias that opens `https://example.com`; the website connection still uses HTTPS encryption and transport.
+Building requires Windows x64, .NET Framework 4.8, and an internet connection to restore the pinned packages. The portable browser is about 190 MB because it includes the Chromium runtime.
+
+RK Browser supports tabs, back/forward navigation, reload/stop, and an address bar for `rk://`, `y://`, `www://`, `http://`, and `https://` addresses. `y://example.com` and `www://example.com` are friendly aliases for `https://example.com`; the connection still uses standard HTTPS transport. Text that is not an address searches the RK Network directory.
 
 To let Windows dispatch raw `rk://`, `www://`, and `y://` links, registration is available as an explicit, per-user opt-in:
 
@@ -44,7 +46,7 @@ To let Windows dispatch raw `rk://`, `www://`, and `y://` links, registration is
 .\rk.ps1 register
 ```
 
-After registering, opening an `rk://` link starts the RK desktop app at that address; `y://` opens the matching HTTPS page in your default browser. Registration refuses to overwrite handlers it does not own. Remove RK Network's handlers with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
+After registering, opening an `rk://`, `y://`, or `www://` link starts RK Browser at that address. Registration refuses to overwrite handlers it does not own. Remove RK Network's handlers with `.\rk.ps1 unregister`. Neither command requires administrator access; registration is not performed automatically.
 
 ## Try the custom RK rendering engine
 
@@ -84,6 +86,7 @@ To give a page its own HTML design hosted by RK, add the HTML file beside the br
 - The crawler indexes reviewed catalog metadata, including remote site titles and summaries. It does not fetch arbitrary internet sites or discover peers automatically; add remote sites through the reviewed directory.
 - GitHub Pages is static hosting; it does not provide user accounts, live page publishing, or a distributed RK protocol.
 - The web app's search index is held in memory; the CLI rebuilds its index for each command.
-- The desktop app is a standalone window around the local RK browser, not a new browser engine.
+- RK Browser bundles an x64 Chromium runtime. Keep its pinned CefSharp/Chromium packages updated to receive upstream security fixes; a newly built installer is required to distribute each update.
+- This first browser build is not a hardened Chrome replacement: Chromium sandbox integration and automatic security updates are not included. The installer is unsigned and may trigger Windows SmartScreen.
 
 Independent RK servers, distributed discovery, and a published interoperable protocol will be future work.
